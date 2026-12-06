@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dr Glen Walton, artist and researcher</title>
-<meta name="description" content="Dr Glen Walton makes participatory artworks that invite strangers to play, make music and create together in public space. Founder of Playable Streets.">
+<meta name="description" content="Dr Glen Walton makes participatory artworks that invite people to play and create together in public space. Founder of Playable Streets.">
 <meta property="og:title" content="Dr Glen Walton, artist and researcher">
 <meta property="og:description" content="Participatory artworks for streets, festivals and public spaces. Founder of Playable Streets.">
 <meta property="og:image" content="images/glen-portrait.jpg">
@@ -81,6 +81,7 @@ h2{font-size:clamp(36px,4.2vw,52px);font-weight:600;letter-spacing:-.02em;color:
 .card.feature h3,.card.tall h3{font-size:26px}
 .card p{font-size:16px;color:var(--muted)}
 a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.more{margin-top:48px}
 .reel{background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:15px}
 
 /* now and next */
@@ -111,6 +112,11 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
 .t-clay{background:#EBD7CB;color:#7A3F27}
 .t-slate{background:#D9E0E3;color:#34495A}
 .t-stone{background:#E6E1D8;color:#4A4139}
+.tile.cover{background-size:cover;background-position:center;align-items:flex-end}
+.tile .cat{color:inherit;text-underline-offset:3px}
+.tile.cover .cat{background:var(--ground);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:13px;text-decoration:none}
+.like h3 a{text-decoration:none}
+.like h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* footer */
 .site-foot{background:var(--panel);border-top:1px solid var(--line);padding-block:clamp(64px,9vw,96px) 48px}
@@ -118,6 +124,35 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
 .email{font-size:clamp(20px,2.4vw,24px);color:var(--moss)}
 .links{display:flex;gap:28px;flex-wrap:wrap;margin-block:28px}
 .fine{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;font-size:15px;color:var(--muted);padding-top:32px;border-top:1px solid var(--line)}
+
+/* lede links */
+.lede a{color:var(--ink);text-underline-offset:3px}
+.hero-text .lede+.lede{margin-top:-16px}
+
+/* timeline */
+.split .sec-note{margin-top:14px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:160px 1fr;gap:20px;padding:14px 0 14px 24px;font-size:18px}
+.tl li::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--ground);border:2px solid var(--clay)}
+.tl .when{color:var(--clay);font-size:15px;padding-top:3px}
+.tl a{text-underline-offset:3px}
+.history{margin-top:8px}
+.history summary{cursor:pointer;display:inline-block;margin:18px 0 8px;padding:10px 20px;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;list-style:none}
+.history summary::-webkit-details-marker{display:none}
+.history summary::after{content:" ↓"}
+.history[open] summary::after{content:" ↑"}
+.history h3{font-size:22px;font-weight:600;color:var(--moss);margin:28px 0 6px}
+.history .tl li{font-size:16px;padding-block:9px;grid-template-columns:1fr}
+.history .tl li .when{font-size:14px;padding:0}
+.history .tl li::before{top:16px;width:10px;height:10px;left:-6px;border-color:var(--muted)}
+
+/* offers in threes */
+.offers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols a{color:var(--moss);word-break:break-all}
+.sec-note a{color:var(--moss)}
+
+@media (max-width:900px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.tl li{grid-template-columns:1fr;gap:2px}}
 
 @media (max-width:900px){
   .hero,.thesis,.split{grid-template-columns:1fr}
@@ -141,6 +176,7 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
 <a href="#top" class="site-name">Dr Glen Walton</a>
 <nav class="site-nav" aria-label="Main">
 <a href="#work">Work</a>
+<a href="#now">Now and next</a>
 <a href="#research">Research</a>
 <a href="#likes">Things I like</a>
 <a href="#contact">Contact</a>
@@ -150,8 +186,9 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
 <main id="top">
 <div class="hero">
 <div class="hero-text">
-<h1>I make participatory artworks that invite strangers to play, make music and create together in public space.</h1>
-<p class="lede">I founded Playable Streets in 2015 and have grown it into an international company touring a repertoire of works to festivals, councils and cultural venues. I'm a cofounder of The Suitcase Royale, a long time collaborator with Polyglot Theatre, and recently completed a practice based PhD on the role of the creative facilitator.</p>
+<h1>I make participatory artworks that invite people to play and create together in public space.</h1>
+<p class="lede">Hi, my name is Glen. In 2015 I founded <a href="https://www.playablestreets.com">Playable Streets</a> to explore how participatory art and performance could encourage creativity in public space. Since then it has grown into a company with an international touring repertoire of works for festivals, councils and cultural venues. I'm also a cofounder of <a href="https://en.wikipedia.org/wiki/The_Suitcase_Royale">The Suitcase Royale</a>, a junkyard theatre company, and a long time collaborator with <a href="https://www.polyglot.org.au">Polyglot Theatre</a>. I recently completed a practice based PhD exploring the role of the creative facilitator.</p>
+<p class="lede">I love to collaborate and make new things. <a href="mailto:glen@playablestreets.com">Drop me a line</a> to talk about working together.</p>
 <div class="actions">
 <a class="btn primary" href="#work">See the work</a>
 <a class="btn" href="glen-walton-cv.pdf">Download CV</a>
@@ -166,38 +203,38 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
 <section id="work" class="rule">
 <div class="sec-head">
 <h2>Work</h2>
-<p class="sec-note">Each work opens its full page on Playable Streets.</p>
+<p class="sec-note">Each work opens its full page on Playable Streets. <a href="works.html">See all my work</a>, including theatre and music.</p>
 </div>
 <div class="grid">
 <a class="card feature" href="https://www.playablestreets.com/the-musical-plants">
 <img src="images/musical-plants.jpg" alt="A child lifted up to touch a plant in a wooden pot while a facilitator watches" loading="lazy">
 <h3>The Musical Plants</h3>
-<p>Living plants become instruments that play when you touch them. Toured to Singapore, Seoul, Busan and festivals across Australia since 2016.</p>
+<p>Living plants become instruments that you play when you touch them. They're unlike any musical instrument you have ever seen, heard or played. This participatory artwork has toured across Australia and to Singapore, Seoul and Busan.</p>
 </a>
 <a class="card tall" href="https://www.playablestreets.com/coldvoice">
 <img src="images/coldvoice.jpg" alt="Visitors playing an ice instrument outside Arts Centre Melbourne" loading="lazy">
 <h3>ColdVoice</h3>
-<p>An instrument made of ice that plays field recordings from Alaskan glaciers.</p>
+<p>An instrument made of ice that immerses you in recordings from Alaskan glaciers.</p>
 </a>
 <a class="card" href="https://www.playablestreets.com/reflection">
 <img src="images/reflection.jpg" alt="People drawing on bright coloured mirror panels at Federation Square" loading="lazy">
 <h3>Reflection</h3>
-<p>Coloured mirrors people draw and write on, glowing under ultraviolet light at night.</p>
+<p>An open public artwork that grows with the reflections of a community.</p>
 </a>
 <a class="card" href="https://www.playablestreets.com/duet-arts">
 <img src="images/duet-arts.jpg" alt="An aged care resident and an artist making music together through touch" loading="lazy">
 <h3>Duet Arts</h3>
-<p>Music making through touch with aged care residents, many living with dementia.</p>
+<p>Moments of joy and connection in aged care.</p>
 </a>
 <a class="card" href="https://www.playablestreets.com/exquisite-stories">
 <img src="images/exquisite-stories.jpg" alt="Children drawing at a workshop table covered in coloured paper" loading="lazy">
 <h3>Exquisite Stories</h3>
-<p>Children's drawings become an installation of new characters with real recorded voices.</p>
+<p>A story building project for children in their communities.</p>
 </a>
 <a class="card" href="https://www.playablestreets.com/reach-out-sounds">
 <img src="images/reach-out-sounds.jpg" alt="A woman high fiving two children in front of a street mural" loading="lazy">
 <h3>Reach Out Sounds</h3>
-<p>Reach out and connect with each other to make music.</p>
+<p>Connecting strangers through touch and music.</p>
 </a>
 <a class="card" href="https://www.playablestreets.com/clippy">
 <img src="images/clippy.jpg" alt="Students around a table wiring everyday objects to a glowing green circuit" loading="lazy">
@@ -213,16 +250,70 @@ Watch on YouTube
 <p>Videos of the work on the Playable Streets YouTube channel.</p>
 </a>
 </div>
+<p class="more"><a class="btn" href="works.html">See all my work</a></p>
 </section>
 
-<section class="split" aria-labelledby="next-h">
+<section id="now" class="split" aria-labelledby="next-h">
+<div>
 <h2 id="next-h">Now and next</h2>
-<ul class="list">
-<li>Plant Sonata, a long term commission at Changi Airport, Singapore <span>Since 2025</span></li>
-<li>Children's Biennale, National Gallery Singapore <span>2027 to 2028</span></li>
-<li>Creative Facilitator Summit, ArtPlay and Arts Centre Melbourne <span>2027</span></li>
-<li>ColdVoice Monoliths and Kite Choir <span>In development</span></li>
-</ul>
+<p class="sec-note">Newest first. Open the full history to keep scrolling back.</p>
+</div>
+<div class="timeline">
+<ol class="tl">
+<li><span class="when">2027 to 2028</span><span class="what">New commission for the Gallery Children's Biennale, National Gallery Singapore</span></li>
+<li><span class="when">28 and 29 April 2027</span><span class="what"><a href="https://creativefacilitators.com">Creative Facilitator Summit</a>, ArtPlay and Arts Centre Melbourne</span></li>
+<li><span class="when">January 2027</span><span class="what"><a href="https://www.sydneyoperahouse.com/sydney-festival-2027">Kite Choir</a> by Holly Austin, made with Playable Streets, Sydney Festival at Sydney Opera House. I designed the speaker spools.</span></li>
+<li><span class="when">2025 to now</span><span class="what"><a href="https://www.stomp.sg/trending-now/singapore-airport-not-real-tourists-amused-changis-musical-plant-installation">Plant Sonata</a>, a long term commission in the Enchanted Garden, Terminal 2, Changi Airport, Singapore. An expanded version is coming in 2027.</span></li>
+</ol>
+<details class="history">
+<summary>Show the full history</summary>
+<h3>2026</h3>
+<ol class="tl">
+<li><span class="when">November</span><span class="what">The Musical Plants and Reflection, Queenscliff Music Festival</span></li>
+<li><span class="what">Completed my PhD, Deakin University</span></li>
+<li><span class="what">Children's Theatre Alliance delegate, Hong Kong</span></li>
+<li><span class="what">ColdVoice, Arts Centre Melbourne</span></li>
+<li><span class="what">The Musical Plants in Busan, at the Begonia Festival in Ballarat, and in Willoughby, Sydney</span></li>
+<li><span class="what">Exquisite Stories, Cube 37, Frankston Arts Centre</span></li>
+</ol>
+<h3>2025</h3>
+<ol class="tl">
+<li><span class="what">Plant Sonata opens at Changi Airport</span></li>
+<li><span class="what">The Musical Plants at Seoul Street Arts Festival and the Silk Road Festival in Seoul</span></li>
+<li><span class="what">The Musical Plants at Joondalup Festival, Port Fairy Folk Festival, Dream Big in Adelaide, Cairns Children's Festival and Floriade</span></li>
+<li><span class="what">ColdVoice premieres in the David Li Sound Gallery, Monash Performing Arts Centres</span></li>
+<li><span class="what">Reflection at Southside Festival and Firelight Festival</span></li>
+</ol>
+<h3>2024</h3>
+<ol class="tl">
+<li><span class="what">The Musical Plants at March On, Esplanade, Singapore, and a seasonal installation at Changi Airport</span></li>
+<li><span class="what">The Musical Plants at Arts Centre Melbourne and Floriade</span></li>
+<li><span class="what">Reflection at Moomba, St Kilda Festival and Queensland Music Festival</span></li>
+</ol>
+<h3>2023</h3>
+<ol class="tl">
+<li><span class="what">Reflection at RISING and Federation Square, Melbourne</span></li>
+<li><span class="what">The Musical Plants, Melbourne Recital Centre</span></li>
+</ol>
+<h3>2021 and 2022</h3>
+<ol class="tl">
+<li><span class="what">Lecturer, Creative Technologies in Theatre, Deakin University</span></li>
+<li><span class="what">Mentor, Creative Workers in Schools, Regional Arts Victoria</span></li>
+</ol>
+<h3>2018</h3>
+<ol class="tl">
+<li><span class="what">Pervasive Media Studio, Bristol, and Australian delegate at Ars Electronica, Linz</span></li>
+<li><span class="what">Master's research on touch based musical installations, University of Technology Sydney</span></li>
+<li><span class="what">Duet Arts begins in aged care</span></li>
+</ol>
+<h3>2015 to 2017</h3>
+<ol class="tl">
+<li><span class="what">Exquisite Stories begins with students at William Ruthven and Reservoir Primary Schools</span></li>
+<li><span class="what">The Musical Plants first play. Green Room Award for Separation Street</span></li>
+<li><span class="what">I start Playable Streets</span></li>
+</ol>
+</details>
+</div>
 </section>
 
 <section id="services" class="rule">
@@ -230,7 +321,9 @@ Watch on YouTube
 <div class="offers">
 <div class="offer"><h3>Participatory artworks</h3><p>Commissioned and touring works for streets, festivals, precincts and cultural venues.</p></div>
 <div class="offer"><h3>Community engagement through play</h3><p>Engagement processes that invite people in through making and playing together.</p></div>
-<div class="offer"><h3>Facilitation training</h3><p>Workshops for artists, educators and council teams, drawn from my doctoral research.</p></div>
+<div class="offer"><h3>Creative research</h3><p>Engage me and the Playable Streets team to collect data in new and creative ways, beyond the iPad survey.</p></div>
+<div class="offer"><h3>Creative facilitation training</h3><p>Workshops for artists, educators and council teams, drawn from my doctoral research.</p></div>
+<div class="offer"><h3>Duet Arts</h3><p>Let's work together on programs of participation for aged care spaces.</p></div>
 <div class="offer"><h3>Research partnerships</h3><p>Collaborations with universities and organisations on participation, play and public space.</p></div>
 </div>
 </section>
@@ -240,7 +333,7 @@ Watch on YouTube
 <div>
 <h2>Research</h2>
 <p class="thesis-title">The Creative Facilitator: Practices within Outdoor Participatory Performance</p>
-<p class="thesis-meta">PhD, Faculty of Arts and Education, Deakin University, 2026. Through case studies, fieldwork and the making of ColdVoice, this research theorises creative facilitation as a distinct practice. Supervised by Dr Rea Dennis.</p>
+<p class="thesis-meta">PhD, Faculty of Arts and Education, Deakin University, 2026. Through case studies, fieldwork and the making of ColdVoice, this research theorises creative facilitation as a distinct practice.</p>
 </div>
 <div class="actions">
 <a class="btn primary" href="glen-walton-cv.pdf">Download full CV (PDF)</a>
@@ -250,9 +343,9 @@ Watch on YouTube
 <div>
 <h3>Publications</h3>
 <p>Walton, G. (2026). <em>The creative facilitator: Practices within outdoor participatory performance</em> [Doctoral thesis, Deakin University].</p>
-<p>Walton, G., Greuter, S., &amp; Dennis, R. (2022). Exploring participant interaction with interpersonal touch musical interfaces. In <em>Designing Interactive Systems Conference</em> (pp. 28–31).</p>
-<p>O'Neil, M., Austin, H., Borthwick, C., Macindoe, A., Saulwick, T., &amp; Walton, G. (2022). Sonic touch: Charting connections in contemporary sound-led performance practice. <em>Performance Research, 27</em>(2), 64–71.</p>
-<p>Walton, G. (2018). <em>Designing interactive touch-based musical installations</em> [Master's thesis, University of Technology Sydney].</p>
+<p>Walton, G., Greuter, S., &amp; Dennis, R. (2022). Exploring participant interaction with interpersonal touch musical interfaces. In <em>Designing Interactive Systems Conference</em> (pp. 28–31). <a href="https://doi.org/10.1145/3532107.3532878">https://doi.org/10.1145/3532107.3532878</a></p>
+<p>O'Neil, M., Austin, H., Borthwick, C., Macindoe, A., Saulwick, T., &amp; Walton, G. (2022). Sonic touch: Charting connections in contemporary sound-led performance practice. <em>Performance Research, 27</em>(2), 64–71. <a href="https://doi.org/10.1080/13528165.2022.2124708">https://doi.org/10.1080/13528165.2022.2124708</a></p>
+<p>Walton, G. (2018). <em>Designing interactive touch-based musical installations</em> [Master's thesis, University of Technology Sydney]. <a href="https://opus.lib.uts.edu.au/handle/10453/129353">OPUS</a></p>
 </div>
 <div>
 <h3>Talks</h3>
@@ -265,13 +358,16 @@ Watch on YouTube
 <h3>Teaching and mentoring</h3>
 <p>Lecturer, Creative Technologies in Theatre, Deakin University, 2021 and 2022</p>
 <p>Mentor, Creative Workers in Schools, Regional Arts Victoria, 2021</p>
-<p>Interns hosted from RMIT, Deakin, VCA and Design Academy Eindhoven</p>
+<p>Playable Streets interns hosted from RMIT, Deakin, VCA and Design Academy Eindhoven</p>
 </div>
 <div>
 <h3>Residencies, delegations and awards</h3>
 <p>Children's Theatre Alliance delegate, Hong Kong, 2026</p>
 <p>Pervasive Media Studio, Bristol, and Australian delegate, Ars Electronica, Linz, 2018</p>
 <p>Green Room Award for Innovation in Contemporary Performance for Young People, 2016, for Separation Street</p>
+<p>Total Theatre Award nominee for Innovation, Edinburgh Festival Fringe, 2010, for <em>The Ballad of Backbone Joe</em>, with The Suitcase Royale</p>
+<p>Golden Gibbo Award, Melbourne International Comedy Festival, 2008, for <em>The Ghosts of Ricketts Hill</em>, with The Suitcase Royale</p>
+<p>Best Performance Award, Melbourne Fringe Festival, 2004, with The Suitcase Royale</p>
 </div>
 </div>
 </section>
@@ -279,38 +375,15 @@ Watch on YouTube
 <section id="likes" class="rule">
 <div class="sec-head">
 <h2>Things I like</h2>
-<p class="sec-note">Artists, projects and ideas that shape how I work.</p>
+<p class="sec-note">A changing mix of what I'm reading, listening to, watching and arting. <a href="likes.html">See everything</a>.</p>
 </div>
-<div class="grid">
-<a class="card" href="https://en.wikipedia.org/wiki/Groupe_de_Recherche_d%27Art_Visuel">
-<div class="tile t-moss">Art movement</div>
-<h3>GRAV</h3>
-<p>Participatory art in Paris in the 1960s</p>
-</a>
-<div class="card">
-<div class="tile t-clay">Novel</div>
-<h3>The Trees by Percival Everett</h3>
-</div>
-<div class="card">
-<div class="tile t-slate">Theatre</div>
-<h3>Bloomshed</h3>
-<p>Naarm based theatre company adapting classics in a perfectly twisted way</p>
-</div>
-<div class="card">
-<div class="tile t-stone">Album</div>
-<h3>The Grand Magoozi</h3>
-<p>Ten years was worth the wait for this new album</p>
-</div>
-<a class="card" href="https://500songs.com">
-<div class="tile t-moss">Podcast</div>
-<h3>A History of Rock Music in 500 Songs</h3>
-<p>An epically ambitious podcast!</p>
-</a>
-<div class="card">
-<div class="tile t-clay">Coffee</div>
-<h3>Little Rebel Coffee</h3>
-<p>Best batch brew coffee in Dromana</p>
-</div>
+<div class="grid likes-grid" id="likes-grid">
+<a class="card" href="https://en.wikipedia.org/wiki/Groupe_de_Recherche_d%27Art_Visuel"><div class="tile t-moss">Arting</div><h3>GRAV</h3><p>Participatory art in Paris in the 1960s</p></a>
+<div class="card"><div class="tile t-slate">Arting</div><h3>Bloomshed</h3><p>Naarm based theatre company adapting classics in a perfectly twisted way</p></div>
+<div class="card"><div class="tile t-clay">Reading</div><h3>The Trees by Percival Everett</h3></div>
+<div class="card"><div class="tile t-stone">Listening</div><h3>Tropic of Capricorn by The Grand Magoozi</h3><p>Ten years was worth the wait for this new album</p></div>
+<a class="card" href="https://500songs.com"><div class="tile t-stone">Listening</div><h3>A History of Rock Music in 500 Songs</h3><p>An epically ambitious podcast!</p></a>
+<div class="card"><div class="tile t-moss">Miscellaneous</div><h3>Little Rebel Coffee</h3><p>Best batch brew coffee in Dromana</p></div>
 </div>
 </section>
 </main>
@@ -333,5 +406,14 @@ Watch on YouTube
 </div>
 </footer>
 
+<script src="likes.js"></script>
+<script>
+(function(){
+  var g=document.getElementById('likes-grid'); if(!g||!window.LIKES) return;
+  var pool=LIKES.slice();
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  g.innerHTML=''; pool.slice(0,6).forEach(function(l){g.appendChild(likeCard(l));});
+})();
+</script>
 </body>
 </html>
