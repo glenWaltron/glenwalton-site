@@ -206,7 +206,11 @@
   if(g&&window.LIKES){
     const pool=LIKES.slice();
     for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-    pool.slice(0,6).forEach(l=>g.appendChild(likeCard(l)));
+    const pick=[];LIKE_TYPES.forEach(t=>{const x=pool.find(l=>l.type===t.key);if(x)pick.push(x);});
+    pool.forEach(l=>{if(pick.length<6&&pick.indexOf(l)<0&&pick.filter(p=>p.type===l.type).length<2)pick.push(l);});
+    pool.forEach(l=>{if(pick.length<6&&pick.indexOf(l)<0)pick.push(l);});
+    for(let i=pick.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pick[i],pick[j]]=[pick[j],pick[i]];}
+    pick.slice(0,6).forEach(l=>g.appendChild(likeCard(l)));
   }
   const grid=document.getElementById('works'), moreRow=document.getElementById('more-row'), moreBtn=document.getElementById('more-btn');
   const moreLabel=moreBtn.querySelector('.vh');

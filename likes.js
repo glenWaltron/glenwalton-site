@@ -1,4 +1,4 @@
-/* Things I like. Add new entries here; the home page shows six at random,
+/* Things I like. Add new entries here; the home page shows six at random, one from each category first,
    likes.html lists everything by category in alphabetical order.
    type: arting, watching, listening, reading or living
    img (optional): path to a cover or picture in images/likes/
