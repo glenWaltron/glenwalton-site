@@ -7,12 +7,13 @@
 <meta name="description" content="Dr Glen Walton makes participatory artworks that invite people to play and create together in public space. Founder of Playable Streets.">
 <meta property="og:title" content="Dr Glen Walton, artist and researcher">
 <meta property="og:description" content="Participatory artworks for streets, festivals and public spaces. Founder of Playable Streets.">
-<meta property="og:image" content="images/glen-portrait.jpg">
+<meta property="og:image" content="images/musical-plants-korea.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,188 +27,16 @@
   "sameAs": ["https://www.playablestreets.com/about-artistic-director-glen-walton", "https://www.youtube.com/@playablestreets"]
 }
 </script>
-<style>
-:root{
-  --ground:#FBFAF7; --panel:#F2EFE9; --tile:#EFEBE4; --line:#E4DFD7;
-  --ink:#2B241E; --body:#4A4139; --muted:#6B6259; --clay:#8C4A2F; --moss:#4F5B2C;
-  --font:'Albert Sans','Helvetica Neue',Arial,sans-serif;
-  --pad:clamp(20px,6vw,80px);
-  box-sizing:border-box;
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-img{max-width:100%;display:block}
-a{color:var(--ink)}
-a:hover{color:var(--moss)}
-a:focus-visible{outline:3px solid var(--moss);outline-offset:3px;border-radius:4px}
-h1,h2,h3,p,figure{margin:0}
-.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
-.rule{border-top:1px solid var(--line)}
-
-/* header */
-.site-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:28px;border-bottom:1px solid var(--line)}
-.site-name{font-size:24px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
-.site-nav{display:flex;gap:clamp(16px,3vw,36px);flex-wrap:wrap;font-weight:500}
-.site-nav a{text-decoration:none;padding-block:10px}
-
-/* hero */
-.hero{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:end;padding-block:clamp(48px,8vw,88px) clamp(56px,9vw,104px)}
-.hero h1{font-size:clamp(38px,5.2vw,66px);font-weight:500;line-height:1.03;letter-spacing:-.025em}
-.hero-text{display:flex;flex-direction:column;gap:32px}
-.lede{font-size:19px;line-height:1.6;color:var(--muted);max-width:600px}
-.actions{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
-.btn.primary{background:var(--moss);border-color:var(--moss);color:#fff}
-.btn.primary:hover{background:#3D4622;border-color:#3D4622;color:#fff}
-.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:30% center;border-radius:6px}
-figcaption{font-size:14px;color:var(--muted);margin-top:12px}
-
-/* sections */
-section{padding-block:clamp(64px,9vw,104px)}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
-h2{font-size:clamp(36px,4.2vw,52px);font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1.05}
-.sec-note{color:var(--muted);max-width:420px}
-
-/* work */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}
-.card{display:flex;flex-direction:column;gap:12px;text-decoration:none}
-.card img,.card .tile{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
-.card.feature{grid-column:span 2}
-.card.feature img{aspect-ratio:16/10}
-.card.tall img{aspect-ratio:auto;height:100%;min-height:0;flex:1}
-.card h3{font-size:23px;font-weight:600;line-height:1.2}
-.card.feature h3,.card.tall h3{font-size:26px}
-.card p{font-size:16px;color:var(--muted)}
-a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
-.more{margin-top:48px}
-.reel{background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:15px}
-
-/* now and next */
-.split{display:grid;grid-template-columns:1fr 2fr;gap:32px}
-.split h2{font-size:30px}
-.list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.list li{display:flex;justify-content:space-between;gap:24px;padding-block:16px;border-top:1px solid var(--line);font-size:18px}
-.list span{color:var(--clay);white-space:nowrap}
-
-/* services */
-.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.offer{background:var(--panel);padding:32px;border-radius:16px;display:flex;flex-direction:column;gap:10px}
-.offer h3{font-size:24px;font-weight:600}
-.offer p{color:var(--muted)}
-
-/* research */
-.thesis{display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:end;margin-bottom:48px}
-.thesis-title{font-size:clamp(24px,2.8vw,34px);font-style:italic;line-height:1.2;margin-block:22px}
-.thesis-meta{font-size:18px;line-height:1.6;color:var(--muted);max-width:680px}
-.thesis .actions{justify-content:flex-end}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px;border-top:1px solid var(--line);padding-top:48px}
-.cols h3{font-size:20px;font-weight:600;color:var(--clay);margin-bottom:14px}
-.cols p{font-size:16px;line-height:1.55;color:var(--body);margin-bottom:14px}
-
-/* likes */
-.tile{display:flex;align-items:flex-end;padding:20px;font-size:15px;font-weight:600}
-.t-moss{background:#DDE0CF;color:#3E4722}
-.t-clay{background:#EBD7CB;color:#7A3F27}
-.t-slate{background:#D9E0E3;color:#34495A}
-.t-stone{background:#E6E1D8;color:#4A4139}
-.tile.cover{background-size:cover;background-position:center;background-repeat:no-repeat;align-items:flex-end}
-.tile.cover.contain{background-size:contain;background-color:var(--tile)}
-.tile .cat{color:inherit;text-underline-offset:3px}
-.tile.cover .cat{background:var(--ground);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:13px;text-decoration:none}
-.like h3 a{text-decoration:none}
-.like h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-
-/* footer */
-.site-foot{background:var(--panel);border-top:1px solid var(--line);padding-block:clamp(64px,9vw,96px) 48px}
-.site-foot h2{color:var(--ink);font-size:clamp(38px,5vw,60px);margin-bottom:28px}
-.email{font-size:clamp(20px,2.4vw,24px);color:var(--moss)}
-.links{display:flex;gap:28px;flex-wrap:wrap;margin-block:28px}
-.fine{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;font-size:15px;color:var(--muted);padding-top:32px;border-top:1px solid var(--line)}
-
-/* lede links */
-.lede a{color:var(--ink);text-underline-offset:3px}
-.hero-text .lede+.lede{margin-top:-16px}
-
-/* timeline */
-.split .sec-note{margin-top:14px}
-.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:160px 1fr;gap:20px;padding:14px 0 14px 24px;font-size:18px}
-.tl li::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--ground);border:2px solid var(--clay)}
-.tl .when{color:var(--clay);font-size:15px;padding-top:3px}
-.tl a{text-underline-offset:3px}
-.history{margin-top:8px}
-.history summary{cursor:pointer;display:inline-block;margin:18px 0 8px;padding:10px 20px;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;list-style:none}
-.history summary::-webkit-details-marker{display:none}
-.history summary::after{content:" ↓"}
-.history[open] summary::after{content:" ↑"}
-.history h3{font-size:22px;font-weight:600;color:var(--moss);margin:28px 0 6px}
-.history .tl li{font-size:16px;padding-block:9px;grid-template-columns:1fr}
-.history .tl li .when{font-size:14px;padding:0}
-.history .tl li::before{top:16px;width:10px;height:10px;left:-6px;border-color:var(--muted)}
-
-/* offers in threes */
-.offers{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cols a{color:var(--moss);word-break:break-all}
-.sec-note a{color:var(--moss)}
-
-@media (max-width:900px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.tl li{grid-template-columns:1fr;gap:2px}}
-
-@media (max-width:900px){
-  .hero,.thesis,.split{grid-template-columns:1fr}
-  .hero figure{max-width:520px}
-  .thesis .actions{justify-content:flex-start}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .card.tall img{aspect-ratio:3/2;height:auto}
-}
-@media (max-width:600px){
-  .grid,.offers,.cols{grid-template-columns:1fr}
-  .card.feature{grid-column:auto}
-  .card.feature img{aspect-ratio:3/2}
-  .list li{flex-direction:column;gap:4px}
-}
-/* on view layout */
-.lead{display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:end;padding-block:clamp(40px,6vw,72px) 40px}
-.lead h1{font-size:clamp(36px,4.6vw,60px);font-weight:500;line-height:1.04;letter-spacing:-.025em}
-.lead-text{display:flex;flex-direction:column;gap:16px}
-.lead-text .lede{font-size:17px;max-width:none}
-.lead-text .actions{margin-top:8px}
-.bigimg{margin:0}
-.bigimg img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:35% 12%;border-radius:4px}
-#onview{padding-top:56px}
-.onview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-.ov{border-top:3px solid var(--moss);padding-top:14px;display:flex;flex-direction:column;gap:4px}
-.ov img,.ov .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;margin-bottom:10px}
-.ph{background:repeating-linear-gradient(135deg,#E8E3DA 0 12px,#EFEBE4 12px 24px);border:2px dashed #B9AFA2;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-weight:600;font-size:14px;padding:12px}
-.ph b{display:block;font-size:11px;letter-spacing:.08em;color:var(--clay)}
-.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;background:var(--moss);color:#fff;padding:3px 9px;border-radius:3px;margin-bottom:4px}
-.ov:first-child .tag{background:var(--clay)}
-.ov h3{font-size:20px;font-weight:600;line-height:1.2}
-.ov h3 a{text-decoration:none}.ov h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-.ov .d{color:var(--clay);font-size:15px}
-.ov .v{color:var(--muted);font-size:15px;line-height:1.45}
-#onview .history{margin-top:28px}
-.grid.works{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
-.grid.works .card img,.grid.works .card .tile{aspect-ratio:1}
-.grid.works .card h3{font-size:21px}
-@media (max-width:1100px){.onview{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:900px){.lead{grid-template-columns:1fr;gap:24px}.onview,.grid.works{grid-template-columns:repeat(2,minmax(0,1fr))}.bigimg img{aspect-ratio:3/2}}
-@media (max-width:600px){.onview{grid-template-columns:1fr;gap:16px}.ov{display:grid;grid-template-columns:112px 1fr;column-gap:14px;align-content:start}.ov>.ph,.ov>img{grid-column:1;grid-row:1/span 5;aspect-ratio:1;margin:0;font-size:11px;padding:6px}.ov>*:not(.ph):not(img){grid-column:2}.ov .tag{justify-self:start}.grid.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.grid.works .card h3{font-size:17px}.grid.works .card p{font-size:14px}}
-
-</style>
 </head>
 <body>
 
 <div class="wrap">
 <header class="site-head">
-<a href="#top" class="site-name">Dr Glen Walton</a>
+<a href="index.html" class="site-name">Dr Glen Walton</a>
 <nav class="site-nav" aria-label="Main">
-<a href="#work">Work</a>
-<a href="#onview">On view</a>
+<a href="#work">Artwork</a>
+<a href="about.html">About Glen Walton</a>
 <a href="#research">Research</a>
-<a href="#likes">Things I like</a>
 <a href="#contact">Contact</a>
 </nav>
 </header>
@@ -218,221 +47,35 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
 <div class="lead-text">
 <p class="lede">Hi, my name is Glen. In 2015 I founded <a href="https://www.playablestreets.com">Playable Streets</a> to explore how participatory art and performance could encourage creativity in public space. Since then it has grown into a company with an international touring repertoire of works for festivals, councils and cultural venues. I'm also a cofounder of <a href="https://en.wikipedia.org/wiki/The_Suitcase_Royale">The Suitcase Royale</a>, a junkyard theatre company, and a long time collaborator with <a href="https://www.polyglot.org.au">Polyglot Theatre</a>. I recently completed a practice based PhD exploring the role of the creative facilitator.</p>
 <p class="lede">I love to collaborate and make new things. <a href="mailto:glen@playablestreets.com">Drop me a line</a> to talk about working together.</p>
-<div class="actions">
-<a class="btn primary" href="#onview">What's on</a>
-<a class="btn" href="glen-walton-cv.pdf">Download CV</a>
 </div>
 </div>
-</div>
-<figure class="bigimg">
-<img src="images/glen-portrait.jpg" alt="Glen Walton holding a large potted fern at an outdoor festival site" width="1072" height="733">
-<figcaption>The Musical Plants at March On festival, Esplanade, Singapore, 2024</figcaption>
+<figure class="media">
+<img src="images/musical-plants-korea.jpg" alt="Glen, holding an umbrella, chats with a woman in a sun hat among potted plants on wooden stands in a street in Seoul" width="1086" height="724">
 </figure>
 
-<section id="onview" aria-labelledby="ov-h">
-<div class="sec-head">
-<h2 id="ov-h">On view and coming up</h2>
-<p class="sec-note">Where to find the work next. Kite Choir is by Holly Austin and Cubbyhouse Co. with Playable Streets, and I'm the experience designer.</p>
+<section id="work" aria-labelledby="work-h">
+<h2 id="work-h" class="vh">Artwork</h2>
+<div class="filters" role="group" aria-label="Filter the artwork">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="semi" aria-pressed="false">Semi permanent</button>
+<button type="button" data-f="community" aria-pressed="false">Community driven</button>
+<button type="button" data-f="interactive" aria-pressed="false">Interactive art</button>
+<button type="button" data-f="other" aria-pressed="false">Other</button>
 </div>
-<div class="onview">
-<article class="ov"><div class="ph" role="img" aria-label="Photo to come"><span><b>PHOTO TO COME</b>Kite Choir, Sydney</span></div><span class="tag">Next</span><h3><a href="https://www.sydneyfestival.org.au/events/kite-choir">Kite Choir</a></h3><p class="d">7 to 10 January 2027</p><p class="v">Sydney Festival, Northern Broadwalk, Sydney Opera House</p></article><article class="ov"><div class="ph" role="img" aria-label="Photo to come"><span><b>PHOTO TO COME</b>Kite Choir, Perth</span></div><span class="tag">Coming up</span><h3><a href="https://www.perthfestival.com.au/program/season-2027/kite-choir">Kite Choir</a></h3><p class="d">27 and 28 February 2027</p><p class="v">Perth Festival, South Perth Foreshore Gaboordjoolup</p></article><article class="ov"><div class="ph" role="img" aria-label="Photo to come"><span><b>PHOTO TO COME</b>Summit at ArtPlay</span></div><span class="tag">Coming up</span><h3><a href="https://creativefacilitators.com">Creative Facilitator Summit</a></h3><p class="d">28 and 29 April 2027</p><p class="v">ArtPlay and Arts Centre Melbourne</p></article><article class="ov"><div class="ph" role="img" aria-label="Photo to come"><span><b>PHOTO TO COME</b>New commission, Singapore</span></div><span class="tag">Coming up</span><h3>A new commission</h3><p class="d">2027 to 2028</p><p class="v">Gallery Children's Biennale, National Gallery Singapore</p></article><article class="ov"><div class="ph" role="img" aria-label="Photo to come"><span><b>PHOTO TO COME</b>Plant Sonata at Changi</span></div><span class="tag">Permanent</span><h3><a href="https://www.stomp.sg/trending-now/singapore-airport-not-real-tourists-amused-changis-musical-plant-installation">Plant Sonata</a></h3><p class="d">Since 2025</p><p class="v">Enchanted Garden, Terminal 2, Changi Airport, Singapore. An expanded version is coming in 2027.</p></article>
+<div class="works" id="works">
+<a class="work" data-cats="interactive" href="https://www.sydneyfestival.org.au/events/kite-choir"><div class="ph" role="img" aria-label="Kite Choir photo to come">Kite Choir photo to come</div><h3>Kite Choir</h3><p class="status">Premiering at Sydney Festival, January 2027</p></a>
+<div class="work" data-cats="interactive community"><div class="ph" role="img" aria-label="Photo to come">Photo to come</div><h3>A new commission</h3><p class="status">Premiering at National Gallery Singapore in 2027</p></div>
+<a class="work" data-cats="semi interactive" href="https://www.stomp.sg/trending-now/singapore-airport-not-real-tourists-amused-changis-musical-plant-installation"><div class="ph" role="img" aria-label="Plant Sonata photo to come">Plant Sonata photo to come</div><h3>Plant Sonata</h3><p class="status">On show at Changi Airport, Singapore. A bigger version is coming in 2027</p></a>
+<a class="work" data-cats="interactive" href="https://www.playablestreets.com/the-musical-plants"><img src="images/musical-plants.jpg" alt="People touching potted plants to make music at an outdoor festival" loading="lazy"><h3>The Musical Plants</h3><p class="status">Touring now</p></a>
+<a class="work" data-cats="interactive" href="https://www.playablestreets.com/coldvoice"><img src="images/coldvoice.jpg" alt="Visitors playing an ice instrument outside Arts Centre Melbourne" loading="lazy"><h3>ColdVoice</h3><p class="status">Touring now</p></a>
+<a class="work" data-cats="community interactive" href="https://www.playablestreets.com/reflection"><img src="images/reflection.jpg" alt="People drawing on bright coloured mirror panels at Federation Square" loading="lazy"><h3>Reflection</h3><p class="status">Touring now</p></a>
+<a class="work" data-cats="community" href="https://www.playablestreets.com/duet-arts"><img src="images/duet-arts.jpg" alt="An aged care resident and an artist making music together through touch" loading="lazy"><h3>Duet Arts</h3><p class="status">Sound Touch workshops now available</p></a>
+<a class="work" data-cats="community" href="https://www.playablestreets.com/exquisite-stories"><img src="images/exquisite-stories.jpg" alt="Children drawing at a workshop table covered in coloured paper" loading="lazy"><h3>Exquisite Stories</h3><p class="status">Now booking for schools and councils</p></a>
+<a class="work" data-cats="interactive" href="https://www.playablestreets.com/reach-out-sounds"><img src="images/reach-out-sounds.jpg" alt="A woman high fiving two children in front of a street mural" loading="lazy"><h3>Reach Out Sounds</h3><p class="status">Touring now</p></a>
+<a class="work" data-cats="other" href="https://www.playablestreets.com/clippy"><img src="images/clippy.jpg" alt="Students around a table wiring everyday objects to a glowing green circuit" loading="lazy"><h3>CLIPPY</h3><p class="status">School workshops available</p></a>
 </div>
-<details class="history">
-<summary>Show the full history, back to 2004</summary>
-<h3>2026</h3>
-<ol class="tl">
-<li><span class="when">November</span><span class="what">The Musical Plants and Reflection, Queenscliff Music Festival</span></li>
-<li><span class="what">Completed my PhD, Deakin University</span></li>
-<li><span class="what">Children's Theatre Alliance delegate, Hong Kong</span></li>
-<li><span class="what">ColdVoice, Arts Centre Melbourne</span></li>
-<li><span class="what">The Musical Plants in Busan, at the Begonia Festival in Ballarat, and in Willoughby, Sydney</span></li>
-<li><span class="what">Exquisite Stories, Cube 37, Frankston Arts Centre</span></li>
-</ol>
-<h3>2025</h3>
-<ol class="tl">
-<li><span class="what">Plant Sonata opens at Changi Airport</span></li>
-<li><span class="what">The Musical Plants at Seoul Street Arts Festival and the Silk Road Festival in Seoul</span></li>
-<li><span class="what">The Musical Plants at Joondalup Festival, Port Fairy Folk Festival, Dream Big in Adelaide, Cairns Children's Festival and Floriade</span></li>
-<li><span class="what">ColdVoice premieres in the David Li Sound Gallery, Monash Performing Arts Centres</span></li>
-<li><span class="what">Reflection at Southside Festival and Firelight Festival</span></li>
-</ol>
-<h3>2024</h3>
-<ol class="tl">
-<li><span class="what">The Musical Plants at March On, Esplanade, Singapore, and a seasonal installation at Changi Airport</span></li>
-<li><span class="what">The Musical Plants at Arts Centre Melbourne and Floriade</span></li>
-<li><span class="what">Reflection at Moomba, St Kilda Festival and Queensland Music Festival</span></li>
-</ol>
-<h3>2023</h3>
-<ol class="tl">
-<li><span class="what">Reflection at RISING and Federation Square, Melbourne</span></li>
-<li><span class="what">The Musical Plants, Melbourne Recital Centre</span></li>
-</ol>
-<h3>2021 and 2022</h3>
-<ol class="tl">
-<li><span class="what">Lecturer, Creative Technologies in Theatre, Deakin University</span></li>
-<li><span class="what">Mentor, Creative Workers in Schools, Regional Arts Victoria</span></li>
-</ol>
-<h3>2018</h3>
-<ol class="tl">
-<li><span class="what">Pervasive Media Studio, Bristol, and Australian delegate at Ars Electronica, Linz</span></li>
-<li><span class="what">Master's research on touch based musical installations, University of Technology Sydney</span></li>
-<li><span class="what">Duet Arts begins in aged care</span></li>
-</ol>
-<h3>2017</h3>
-<ol class="tl">
-<li><span class="what">Sounding Stories, ArtSpace, Ringwood</span></li>
-<li><span class="what">Reach Out Sounds, Coburg Carnivale</span></li>
-<li><span class="what">The Plants at Abbotsford Convent</span></li>
-<li><span class="what">Exquisite Stories begins with students at William Ruthven and Reservoir Primary Schools</span></li>
-<li><span class="what">Residency at Cowwarr Art Space</span></li>
-<li><span class="what">CLIPPY workshops at Lismore Primary School, and Musical Chairs workshops with Invisible Orchestra</span></li>
-<li><span class="what">Paper Planet with Polyglot Theatre on tour in China, including Shanghai</span></li>
-<li><span class="what">The Ballad of Backbone Joe with The Suitcase Royale on tour in New Zealand</span></li>
-<li><span class="what">Hump Month, a Facebook Live show for eBay with PLOT MEDIA and VICE</span></li>
-</ol>
-<h3>2016</h3>
-<ol class="tl">
-<li><span class="what">The Musical Plants first play, and Playable Streets test sites in City Square, Melbourne</span></li>
-<li><span class="what">In Touch, ArtSpace, shared in a paper at OZCHI</span></li>
-<li><span class="what">Green Room Award for Separation Street</span></li>
-<li><span class="what">Musical Chairs with Invisible Orchestra, Northcote Town Hall</span></li>
-<li><span class="what">Polyglot Theatre on tour in the USA, including We Built This City in Tampa</span></li>
-<li><span class="what">Tangle with Polyglot Theatre, Arts Centre Melbourne</span></li>
-<li><span class="what">The Ballad of Backbone Joe on a Regional Arts Victoria tour</span></li>
-</ol>
-<h3>2015</h3>
-<ol class="tl">
-<li><span class="what">I start Playable Streets</span></li>
-<li><span class="what">Separation Street premieres at Northcote Town Hall for Melbourne Fringe</span></li>
-<li><span class="what">One Eyed Jacks with The Suitcase Royale, Dark Mofo, Cradle Mountain</span></li>
-<li><span class="what">Paper Planet with Polyglot Theatre at the Powerhouse Museum, Sydney, and in Geelong</span></li>
-<li><span class="what">Sound of Drawing with Polyglot Theatre at Latrobe Regional Gallery and in Bairnsdale</span></li>
-<li><span class="what">Polyglot Theatre on tour in the USA, including New York</span></li>
-<li><span class="what">Global Communication Radio Club with Wired Lab, Fusion Festival, Wagga Wagga</span></li>
-<li><span class="what">The Ballad of Backbone Joe, Wanaka Arts Festival, New Zealand</span></li>
-</ol>
-<h3>2014</h3>
-<ol class="tl">
-<li><span class="what">Drawbridge with Polyglot Theatre, linking schools in Duri, Sumatra</span></li>
-<li><span class="what">Earworms with The Listies at Awesome Arts in Perth, Wollongong and Ten Days on the Island</span></li>
-<li><span class="what">Paper Planet with Polyglot Theatre, Perth International Arts Festival</span></li>
-<li><span class="what">The Ballad of Backbone Joe, New Zealand Festival, Wellington</span></li>
-<li><span class="what">Separation Street in development at Northcote Town Hall</span></li>
-<li><span class="what">Set build for Guy Pearce's Fly All The Way</span></li>
-</ol>
-<h3>2013</h3>
-<ol class="tl">
-<li><span class="what">Earworms with The Listies at Sydney Festival, Riverside Theatre and Brighton Festival, UK</span></li>
-<li><span class="what">Polyglot Theatre on tour in the USA and South Korea, and Tangle at WOMAD, Adelaide</span></li>
-<li><span class="what">Separation Street begins with Currajong Primary School and the Victorian College for the Deaf</span></li>
-<li><span class="what">Technician on The Dad Show USA tour, Chicago</span></li>
-</ol>
-<h3>2012</h3>
-<ol class="tl">
-<li><span class="what">Zombatland tours to Albury, Brisbane Powerhouse, Lismore and Arts House, North Melbourne</span></li>
-<li><span class="what">The Suitcase Royale at Perth International Arts Festival and World Theatre Festival, Brisbane</span></li>
-<li><span class="what">The Ballad of Backbone Joe, Adelaide Festival Centre</span></li>
-<li><span class="what">With Polyglot Theatre: We Built This City at Theatre Royal, Hobart, Sticky Maze in Newman, Tangle at Arts Centre Melbourne, and a USA tour</span></li>
-</ol>
-<h3>2011</h3>
-<ol class="tl">
-<li><span class="what">Zombatland at Battersea Arts Centre, London, and Pleasance Courtyard, Edinburgh</span></li>
-<li><span class="what">The Ballad of Backbone Joe, Soho Theatre, London</span></li>
-<li><span class="what">We Built This City with Polyglot Theatre, National Theatre, London</span></li>
-<li><span class="what">The Suitcase Royale residency at Campbelltown Arts Centre</span></li>
-</ol>
-<h3>2010</h3>
-<ol class="tl">
-<li><span class="what">The Ballad of Backbone Joe at Sydney Theatre Company, Brisbane Powerhouse and Pleasance Courtyard, Edinburgh. Total Theatre Award nominee</span></li>
-<li><span class="what">The Suitcase Royale at Latitude Festival, Suffolk, and Battersea Arts Centre, London</span></li>
-</ol>
-<h3>2009</h3>
-<ol class="tl">
-<li><span class="what">The Space Show at Melbourne International Comedy Festival and Battersea Arts Centre, London</span></li>
-<li><span class="what">The Ballad of Backbone Joe, Ruhrfestspiele Recklinghausen, Germany</span></li>
-<li><span class="what">Felix Listens to the World, Figurentheater Festival, Erlangen, Germany</span></li>
-</ol>
-<h3>2008</h3>
-<ol class="tl">
-<li><span class="what">Golden Gibbo Award for The Ghosts of Ricketts Hill, Melbourne International Comedy Festival</span></li>
-<li><span class="what">The Ballad of Backbone Joe premieres at Federation Square, then Darwin Festival</span></li>
-<li><span class="what">Chronicles of a Sleepless Moon at Soho Theatre, London, Dublin Fringe and Ruhrfestspiele Recklinghausen</span></li>
-<li><span class="what">Newsboys with Lone Twin, Melbourne International Arts Festival</span></li>
-</ol>
-<h3>2007</h3>
-<ol class="tl">
-<li><span class="what">Chronicles of a Sleepless Moon at Edinburgh Fringe, in Pittsburgh, at Melbourne International Comedy Festival and Adelaide Fringe</span></li>
-</ol>
-<h3>2006</h3>
-<ol class="tl">
-<li><span class="what">Chronicles of a Sleepless Moon premieres at Next Wave and Black Lung Theatre, Melbourne</span></li>
-<li><span class="what">Felix Listens to the World at Adelaide Fringe and Awesome Arts, Perth</span></li>
-</ol>
-<h3>2005</h3>
-<ol class="tl">
-<li><span class="what">Felix Listens to the World tours the Montreal, Winnipeg and Edmonton Fringes and New York, then plays Malthouse Theatre and Melbourne International Arts Festival</span></li>
-</ol>
-<h3>2004</h3>
-<ol class="tl">
-<li><span class="what">The Suitcase Royale begins. Felix Listens to the World wins Best Performance at Melbourne Fringe</span></li>
-</ol>
-</details>
+<p class="more"><a class="btn ghost" href="about.html#all-work">See all my work</a></p>
 </section>
-
-<section id="work" class="rule">
-<div class="sec-head">
-<h2>Work</h2>
-<p class="sec-note">Each work opens its full page on Playable Streets. <a href="works.html">See all my work</a>, including theatre and music.</p>
-</div>
-<div class="grid works">
-<a class="card" href="https://www.playablestreets.com/the-musical-plants">
-<img src="images/musical-plants-korea.jpg" alt="Glen, holding an umbrella, chats with a woman in a sun hat among potted plants on wooden stands in a South Korean street" loading="lazy">
-<h3>The Musical Plants</h3>
-<p>Living plants become instruments that you play when you touch them. Unlike any instrument you have ever seen, heard or played. Toured across Australia and to Singapore, Seoul and Busan.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/coldvoice">
-<img src="images/coldvoice.jpg" alt="Visitors playing an ice instrument outside Arts Centre Melbourne" loading="lazy">
-<h3>ColdVoice</h3>
-<p>An instrument made of ice that immerses you in recordings from Alaskan glaciers.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/reflection">
-<img src="images/reflection.jpg" alt="People drawing on bright coloured mirror panels at Federation Square" loading="lazy">
-<h3>Reflection</h3>
-<p>An open public artwork that grows with the reflections of a community.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/duet-arts">
-<img src="images/duet-arts.jpg" alt="An aged care resident and an artist making music together through touch" loading="lazy">
-<h3>Duet Arts</h3>
-<p>Moments of joy and connection in aged care.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/exquisite-stories">
-<img src="images/exquisite-stories.jpg" alt="Children drawing at a workshop table covered in coloured paper" loading="lazy">
-<h3>Exquisite Stories</h3>
-<p>A story building project for children in their communities.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/reach-out-sounds">
-<img src="images/reach-out-sounds.jpg" alt="A woman high fiving two children in front of a street mural" loading="lazy">
-<h3>Reach Out Sounds</h3>
-<p>Connecting strangers through touch and music.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/clippy">
-<img src="images/clippy.jpg" alt="Students around a table wiring everyday objects to a glowing green circuit" loading="lazy">
-<h3>CLIPPY</h3>
-<p>A kit that makes anything playable, used in school workshops.</p>
-</a>
-<a class="card" href="https://www.youtube.com/@playablestreets">
-<div class="tile reel">
-<svg width="60" height="60" viewBox="0 0 88 88" fill="none" stroke="#2B241E" stroke-width="2.5" aria-hidden="true"><circle cx="44" cy="44" r="42"/><path d="M36 30 L60 44 L36 58 Z"/></svg>
-Watch on YouTube
-</div>
-<h3>Showreel</h3>
-<p>Videos of the work on the Playable Streets YouTube channel.</p>
-</a>
-</div>
-<p class="more"><a class="btn" href="works.html">See all my work</a></p>
-</section>
-
-
 
 <section id="services" class="rule">
 <h2 style="margin-bottom:40px">Work with me</h2>
@@ -444,18 +87,14 @@ Watch on YouTube
 <div class="offer"><h3>Duet Arts</h3><p>Let's work together on programs of participation for aged care spaces.</p></div>
 <div class="offer"><h3>Research partnerships</h3><p>Collaborations with universities and organisations on participation, play and public space.</p></div>
 </div>
+<div class="offers-foot"><a class="btn" href="#contact">Get in touch</a><p>Tell me a little about your place, your people and your timeline.</p></div>
 </section>
 
 <section id="research" class="rule">
 <div class="thesis">
-<div>
 <h2>Research</h2>
 <p class="thesis-title">The Creative Facilitator: Practices within Outdoor Participatory Performance</p>
 <p class="thesis-meta">PhD, Faculty of Arts and Education, Deakin University, 2026. Through case studies, fieldwork and the making of ColdVoice, this research theorises creative facilitation as a distinct practice.</p>
-</div>
-<div class="actions">
-<a class="btn primary" href="glen-walton-cv.pdf">Download full CV (PDF)</a>
-</div>
 </div>
 <div class="cols">
 <div>
@@ -495,14 +134,7 @@ Watch on YouTube
 <h2>Things I like</h2>
 <p class="sec-note">A changing mix of what I'm reading, listening to, watching and arting. <a href="likes.html">See everything</a>.</p>
 </div>
-<div class="grid likes-grid" id="likes-grid">
-<a class="card" href="https://en.wikipedia.org/wiki/Groupe_de_Recherche_d%27Art_Visuel"><div class="tile t-moss">Arting</div><h3>GRAV</h3><p>Participatory art in Paris in the 1960s</p></a>
-<div class="card"><div class="tile t-slate">Arting</div><h3>Bloomshed</h3><p>Naarm based theatre company adapting classics in a perfectly twisted way</p></div>
-<div class="card"><div class="tile t-clay">Reading</div><h3>The Trees by Percival Everett</h3></div>
-<div class="card"><div class="tile t-stone">Listening</div><h3>Tropic of Capricorn by The Grand Magoozi</h3><p>Ten years was worth the wait for this new album</p></div>
-<a class="card" href="https://500songs.com"><div class="tile t-stone">Listening</div><h3>A History of Rock Music in 500 Songs</h3><p>An epically ambitious podcast!</p></a>
-<div class="card"><div class="tile t-moss">Miscellaneous</div><h3>Little Rebel Coffee</h3><p>Best batch brew coffee in Dromana</p></div>
-</div>
+<div class="likes" id="likes-grid"></div>
 </section>
 </main>
 </div>
@@ -526,12 +158,20 @@ Watch on YouTube
 
 <script src="likes.js"></script>
 <script>
-(function(){
-  var g=document.getElementById('likes-grid'); if(!g||!window.LIKES) return;
-  var pool=LIKES.slice();
-  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
-  g.innerHTML=''; pool.slice(0,6).forEach(function(l){g.appendChild(likeCard(l));});
-})();
+{
+  const g=document.getElementById('likes-grid');
+  if(g&&window.LIKES){
+    const pool=LIKES.slice();
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    pool.slice(0,6).forEach(l=>g.appendChild(likeCard(l)));
+  }
+  const btns=document.querySelectorAll('.filters button'), works=document.querySelectorAll('#works .work');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    const f=b.dataset.f;
+    works.forEach(w=>{w.hidden=!(f==='all'||w.dataset.cats.split(' ').includes(f));});
+  }));
+}
 </script>
 </body>
 </html>

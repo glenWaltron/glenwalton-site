@@ -12,23 +12,29 @@ var LIKES = [
   {type:"miscellaneous", title:"Little Rebel Coffee", note:"Best batch brew coffee in Dromana"}
 ];
 var LIKE_TYPES = [
-  {key:"arting", label:"Arting", tone:"t-moss"},
-  {key:"watching", label:"Watching", tone:"t-slate"},
-  {key:"listening", label:"Listening", tone:"t-stone"},
-  {key:"reading", label:"Reading", tone:"t-clay"},
-  {key:"miscellaneous", label:"Miscellaneous", tone:"t-moss"}
+  {key:"arting", label:"Arting"},
+  {key:"watching", label:"Watching"},
+  {key:"listening", label:"Listening"},
+  {key:"reading", label:"Reading"},
+  {key:"miscellaneous", label:"Miscellaneous"}
 ];
+function likeType(l){ return LIKE_TYPES.filter(function(x){return x.key===l.type})[0]; }
+function likePic(l, cls){
+  var d = document.createElement("div");
+  d.className = cls + (l.fit === "contain" ? " contain" : "");
+  if (l.img){ d.style.backgroundImage = "url(" + l.img + ")"; d.setAttribute("role","img"); d.setAttribute("aria-label", l.title); }
+  return d;
+}
+/* Home page card: picture with its category, title, blurb */
 function likeCard(l){
-  var t = LIKE_TYPES.filter(function(x){return x.key===l.type})[0];
-  var el = document.createElement("div");
-  el.className = "card like";
-  var cat = '<a class="cat" href="likes.html#' + t.key + '">' + t.label + '</a>';
-  el.innerHTML = (l.img
-    ? '<div class="tile cover' + (l.fit === "contain" ? " contain" : "") + '" role="img" aria-label="' + l.title.replace(/"/g, "&quot;") + '" style="background-image:url(' + l.img + ')">' + cat + '</div>'
-    : '<div class="tile ' + t.tone + '">' + cat + '</div>') + '<h3></h3>' + (l.note ? '<p></p>' : '');
-  var h = el.querySelector("h3");
-  if (l.url) { var a = document.createElement("a"); a.href = l.url; a.textContent = l.title; h.appendChild(a); }
-  else h.textContent = l.title;
-  if (l.note) el.querySelector("p").textContent = l.note;
+  var t = likeType(l), el = document.createElement("div");
+  el.className = "like";
+  var pic = likePic(l, "pic");
+  var cat = document.createElement("a"); cat.className = "cat"; cat.href = "likes.html#" + t.key; cat.textContent = t.label;
+  pic.appendChild(cat); el.appendChild(pic);
+  var h = document.createElement("h3");
+  if (l.url){ var a = document.createElement("a"); a.href = l.url; a.textContent = l.title; h.appendChild(a); } else h.textContent = l.title;
+  el.appendChild(h);
+  if (l.note){ var p = document.createElement("p"); p.textContent = l.note; el.appendChild(p); }
   return el;
 }
