@@ -135,7 +135,7 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .bio .pics img+img{position:absolute;inset:0;height:100%;object-position:50% 50%;opacity:0}
 .bio .pics.fading img{opacity:0}
 .bio .pics.fading img.on{opacity:1}
-@media (prefers-reduced-motion:no-preference){.bio .pics img{transition:opacity 2.5s ease}}
+@media (prefers-reduced-motion:no-preference){.bio .pics img{transition:opacity 1.8s ease}}
 .bio .lede{font-size:18px;margin-bottom:16px}
 .cv-get{margin-top:28px}
 .list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
