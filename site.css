@@ -58,7 +58,7 @@ section{padding-block:clamp(56px,8vw,96px)}
 .works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
 .work{display:flex;flex-direction:column;gap:8px;text-decoration:none}
 .work[hidden]{display:none}
-.work img,.work .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-bottom:6px}
+.work img,.work .ph{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-bottom:6px}
 .work h3{font-size:22px;font-weight:600;line-height:1.2}
 .work .status{font-size:15px;color:var(--muted)}
 a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
@@ -71,7 +71,10 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .more-row[hidden]{display:none}
 .more-arrow{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .more-arrow:hover{background:var(--ink);color:#fff}
-@media (prefers-reduced-motion:no-preference){.more-arrow svg{transition:transform .2s}.more-arrow:hover svg{transform:translateY(3px)}}
+/* once open, the arrow turns to point up and closes the works again */
+.more-arrow svg{display:block}
+.more-arrow[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:no-preference){.more-arrow svg{transition:transform .2s}.more-arrow:hover svg{transform:translateY(3px)}.more-arrow[aria-expanded="true"]:hover svg{transform:rotate(180deg) translateY(3px)}}
 
 /* work with me */
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -124,6 +127,10 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .list .yr{color:var(--muted);font-size:15px;margin-left:8px}
 .list li span:not(.yr){display:block;color:var(--muted);font-size:16px}
 .page h3.sub{font-size:20px;font-weight:600;margin:32px 0 8px}
+/* All my work: a small photo beside each work, and the whole row opens it */
+.list.thumbs li{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;position:relative}
+.list.thumbs img{width:120px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--tile)}
+.list.thumbs strong a::after{content:"";position:absolute;inset:0}
 
 /* timeline */
 .tl-year{font-size:22px;font-weight:600;margin:32px 0 6px}
@@ -154,6 +161,8 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
   .works,.likes,.offers,.cols{grid-template-columns:1fr}
   .like-list li{grid-template-columns:84px 1fr;gap:14px}
   .like-list .pic{width:84px}
+  .list.thumbs li{grid-template-columns:88px 1fr;gap:14px}
+  .list.thumbs img{width:88px}
 }
 .page section h2{font-size:26px;font-weight:600;margin:44px 0 8px}
 .page section .intro{margin-bottom:16px}
