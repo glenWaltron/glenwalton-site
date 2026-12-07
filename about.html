@@ -25,7 +25,7 @@
 <h1>About Glen Walton</h1>
 <nav class="jump" aria-label="On this page"><a href="#cv">CV</a><a href="#timeline">Timeline</a></nav>
 <div class="bio">
-<img src="images/glen-portrait.jpg" alt="Glen Walton holding a large potted fern at an outdoor festival site in Singapore">
+<div class="pics"><img src="images/glen-portrait.jpg" alt="Glen Walton holding a large potted fern at an outdoor festival site in Singapore"><img src="images/glen-portrait-2.jpg" alt="Glen Walton on a dark stage in a waistcoat, lit from below as he leans over an overhead projector" loading="lazy"></div>
 <div>
 <p class="lede">I'm an artist and researcher. I make participatory artworks for streets, festivals and public spaces, where the audience does most of the making.</p>
 <p class="lede">In 2015 I founded <a href="https://www.playablestreets.com">Playable Streets</a>. Our works have toured across Australia and to Singapore, Seoul and Busan. Before that I toured the world with <a href="https://en.wikipedia.org/wiki/The_Suitcase_Royale">The Suitcase Royale</a>, the junkyard theatre company I cofounded. From 2010 to 2021 I also made large outdoor works for children with <a href="https://www.polyglot.org.au">Polyglot Theatre</a>.</p>
@@ -209,5 +209,12 @@
 </div>
 </div>
 </footer>
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.bio .pics').forEach(box=>{const im=[...box.querySelectorAll('img')];if(im.length<2)return;
+ let i=0,t;im[0].classList.add('on');box.classList.add('fading');
+ const step=()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].loading='eager';im[i].classList.add('on');};
+ new IntersectionObserver(e=>{clearInterval(t);if(e[0].isIntersecting)t=setInterval(step,7000);}).observe(box);});})();
+</script>
 </body>
 </html>

@@ -131,6 +131,11 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .jump{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 8px}
 .bio{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:start;margin-top:40px}
 .bio img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:35% 20%;border-radius:4px}
+.bio .pics{position:relative}
+.bio .pics img+img{position:absolute;inset:0;height:100%;object-position:50% 50%;opacity:0}
+.bio .pics.fading img{opacity:0}
+.bio .pics.fading img.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.bio .pics img{transition:opacity 2.5s ease}}
 .bio .lede{font-size:18px;margin-bottom:16px}
 .cv-get{margin-top:28px}
 .list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
@@ -163,7 +168,7 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
   .lead,.bio{grid-template-columns:1fr;gap:24px}
   .works,.likes,.offers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .media img,.media video{aspect-ratio:3/2}
-  .bio img{max-width:420px}
+  .bio img,.bio .pics{max-width:420px}
 }
 @media (max-width:600px){
   .offers,.cols{grid-template-columns:1fr}
