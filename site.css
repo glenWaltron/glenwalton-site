@@ -160,8 +160,19 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
   .bio img{max-width:420px}
 }
 @media (max-width:600px){
-  .works.collapsed .work:nth-child(n+4){display:none}
-  .works,.likes,.offers,.cols{grid-template-columns:1fr}
+  .offers,.cols{grid-template-columns:1fr}
+  .works,.likes{gap:32px 14px}
+  .work{gap:6px}
+  .work h3{font-size:17px;line-height:1.25}
+  .work .blurb{font-size:14px;line-height:1.4}
+  .work .when{font-size:13px;margin-bottom:-2px}
+  .work .status{font-size:13px;line-height:1.35;padding-left:13px}
+  .work .status::before{width:7px;height:7px;top:calc(.675em - 3.5px)}
+  .work img,.work .ph{margin-bottom:4px}
+  .like h3{font-size:16px}
+  .like p{font-size:14px;line-height:1.4}
+  .like .pic{padding:8px}
+  .like .cat{font-size:12px;padding:3px 9px}
   .like-list li{grid-template-columns:84px 1fr;gap:14px}
   .like-list .pic{width:84px}
 }
