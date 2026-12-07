@@ -68,6 +68,9 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .more{margin-top:40px}
 /* show three rows of work, then an arrow that opens the rest */
 .works.collapsed .work:nth-child(n+10){display:none}
+.works-break{grid-column:1/-1;border-top:1px solid var(--line);padding-top:40px;margin-top:8px}
+.works-break h3{font-size:clamp(28px,3vw,36px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.works-break[hidden],.works.collapsed .works-break{display:none}
 .more-row{display:flex;justify-content:center;margin-top:36px}
 .more-row[hidden]{display:none}
 .more-arrow{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
