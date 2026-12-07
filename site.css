@@ -60,7 +60,9 @@ section{padding-block:clamp(56px,8vw,96px)}
 .work[hidden]{display:none}
 .work img,.work .ph{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-bottom:6px}
 .work h3{font-size:22px;font-weight:600;line-height:1.2}
-.work .status{font-size:15px;color:var(--muted)}
+.work .blurb{font-size:15px;line-height:1.45;color:var(--muted)}
+.work .status{position:relative;padding-left:16px;font-size:14px;font-weight:600;line-height:1.4;color:var(--green)}
+.work .status::before{content:"";position:absolute;left:0;top:calc(.7em - 4px);width:8px;height:8px;border-radius:50%;background:var(--green)}
 .work .when{font-size:14px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:-4px}
 a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
 .work img.art{background:#fff;border:1px solid var(--line)}
