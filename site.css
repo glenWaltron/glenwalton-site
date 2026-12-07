@@ -65,6 +65,12 @@ section{padding-block:clamp(56px,8vw,96px)}
 .work .status::before{content:"";position:absolute;left:0;top:calc(.7em - 4px);width:8px;height:8px;border-radius:50%;background:var(--green)}
 .work .when{font-size:14px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:-4px}
 a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.work .pics{position:relative;margin-bottom:6px}
+.work .pics img{margin-bottom:0}
+.work .pics img+img{position:absolute;inset:0;opacity:0}
+.work .pics.fading img{opacity:0}
+.work .pics.fading img.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.work .pics img{transition:opacity 1.4s ease}}
 .work img.art{background:#fff;border:1px solid var(--line)}
 .ph{background:var(--tile);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:12px;border:1.5px dashed #C9C1B6}
 .more{margin-top:40px}
@@ -125,6 +131,11 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .jump{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 8px}
 .bio{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:start;margin-top:40px}
 .bio img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:35% 20%;border-radius:4px}
+.bio .pics{position:relative}
+.bio .pics img+img{position:absolute;inset:0;height:100%;object-position:50% 50%;opacity:0}
+.bio .pics.fading img{opacity:0}
+.bio .pics.fading img.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.bio .pics img{transition:opacity 1.8s ease}}
 .bio .lede{font-size:18px;margin-bottom:16px}
 .cv-get{margin-top:28px}
 .list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
@@ -157,7 +168,7 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
   .lead,.bio{grid-template-columns:1fr;gap:24px}
   .works,.likes,.offers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .media img,.media video{aspect-ratio:3/2}
-  .bio img{max-width:420px}
+  .bio img,.bio .pics{max-width:420px}
 }
 @media (max-width:600px){
   .offers,.cols{grid-template-columns:1fr}
