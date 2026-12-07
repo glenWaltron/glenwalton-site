@@ -168,6 +168,34 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
   .card.feature img{aspect-ratio:3/2}
   .list li{flex-direction:column;gap:4px}
 }
+/* on view layout */
+.lead{display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:end;padding-block:clamp(40px,6vw,72px) 40px}
+.lead h1{font-size:clamp(36px,4.6vw,60px);font-weight:600;line-height:1.04;letter-spacing:-.025em}
+.lead-text{display:flex;flex-direction:column;gap:16px}
+.lead-text .lede{font-size:17px;max-width:none}
+.lead-text .actions{margin-top:8px}
+.bigimg{margin:0}
+.bigimg img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:35% 12%;border-radius:4px}
+#onview{padding-top:56px}
+.onview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.ov{border-top:3px solid var(--moss);padding-top:14px;display:flex;flex-direction:column;gap:4px}
+.ov img,.ov .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;margin-bottom:10px}
+.ph{background:repeating-linear-gradient(135deg,#E8E3DA 0 12px,#EFEBE4 12px 24px);border:2px dashed #B9AFA2;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-weight:600;font-size:14px;padding:12px}
+.ph b{display:block;font-size:11px;letter-spacing:.08em;color:var(--clay)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;background:var(--moss);color:#fff;padding:3px 9px;border-radius:3px;margin-bottom:4px}
+.ov:first-child .tag{background:var(--clay)}
+.ov h3{font-size:20px;font-weight:600;line-height:1.2}
+.ov h3 a{text-decoration:none}.ov h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.ov .d{color:var(--clay);font-size:15px}
+.ov .v{color:var(--muted);font-size:15px;line-height:1.45}
+#onview .history{margin-top:28px}
+.grid.works{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+.grid.works .card img,.grid.works .card .tile{aspect-ratio:1}
+.grid.works .card h3{font-size:21px}
+@media (max-width:1100px){.onview{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.lead{grid-template-columns:1fr;gap:24px}.onview,.grid.works{grid-template-columns:repeat(2,minmax(0,1fr))}.bigimg img{aspect-ratio:3/2}}
+@media (max-width:600px){.onview{grid-template-columns:1fr;gap:16px}.ov{display:grid;grid-template-columns:112px 1fr;column-gap:14px;align-content:start}.ov>.ph,.ov>img{grid-column:1;grid-row:1/span 5;aspect-ratio:1;margin:0;font-size:11px;padding:6px}.ov>*:not(.ph):not(img){grid-column:2}.ov .tag{justify-self:start}.grid.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.grid.works .card h3{font-size:17px}.grid.works .card p{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -177,7 +205,7 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
 <a href="#top" class="site-name">Dr Glen Walton</a>
 <nav class="site-nav" aria-label="Main">
 <a href="#work">Work</a>
-<a href="#now">Now and next</a>
+<a href="#onview">On view</a>
 <a href="#research">Research</a>
 <a href="#likes">Things I like</a>
 <a href="#contact">Contact</a>
@@ -185,90 +213,32 @@ a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
 </header>
 
 <main id="top">
-<div class="hero">
-<div class="hero-text">
+<div class="lead">
 <h1>I make participatory artworks that invite people to play and create together in public space.</h1>
+<div class="lead-text">
 <p class="lede">Hi, my name is Glen. In 2015 I founded <a href="https://www.playablestreets.com">Playable Streets</a> to explore how participatory art and performance could encourage creativity in public space. Since then it has grown into a company with an international touring repertoire of works for festivals, councils and cultural venues. I'm also a cofounder of <a href="https://en.wikipedia.org/wiki/The_Suitcase_Royale">The Suitcase Royale</a>, a junkyard theatre company, and a long time collaborator with <a href="https://www.polyglot.org.au">Polyglot Theatre</a>. I recently completed a practice based PhD exploring the role of the creative facilitator.</p>
 <p class="lede">I love to collaborate and make new things. <a href="mailto:glen@playablestreets.com">Drop me a line</a> to talk about working together.</p>
 <div class="actions">
-<a class="btn primary" href="#work">See the work</a>
+<a class="btn primary" href="#onview">What's on</a>
 <a class="btn" href="glen-walton-cv.pdf">Download CV</a>
 </div>
 </div>
-<figure>
+</div>
+<figure class="bigimg">
 <img src="images/glen-portrait.jpg" alt="Glen Walton holding a large potted fern at an outdoor festival site" width="1072" height="733">
 <figcaption>The Musical Plants at March On festival, Esplanade, Singapore, 2024</figcaption>
 </figure>
-</div>
 
-<section id="work" class="rule">
+<section id="onview" aria-labelledby="ov-h">
 <div class="sec-head">
-<h2>Work</h2>
-<p class="sec-note">Each work opens its full page on Playable Streets. <a href="works.html">See all my work</a>, including theatre and music.</p>
+<h2 id="ov-h">On view and coming up</h2>
+<p class="sec-note">Where to find the work next. Kite Choir is by Holly Austin and Cubbyhouse Co. with Playable Streets, and I'm the experience designer.</p>
 </div>
-<div class="grid">
-<a class="card feature" href="https://www.playablestreets.com/the-musical-plants">
-<img src="images/musical-plants-korea.jpg" alt="Glen, holding an umbrella, chats with a woman in a sun hat among potted plants on wooden stands in a South Korean street" loading="lazy">
-<h3>The Musical Plants</h3>
-<p>Living plants become instruments that you play when you touch them. They're unlike any musical instrument you have ever seen, heard or played. This participatory artwork has toured across Australia and to Singapore, Seoul and Busan.</p>
-</a>
-<a class="card tall" href="https://www.playablestreets.com/coldvoice">
-<img src="images/coldvoice.jpg" alt="Visitors playing an ice instrument outside Arts Centre Melbourne" loading="lazy">
-<h3>ColdVoice</h3>
-<p>An instrument made of ice that immerses you in recordings from Alaskan glaciers.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/reflection">
-<img src="images/reflection.jpg" alt="People drawing on bright coloured mirror panels at Federation Square" loading="lazy">
-<h3>Reflection</h3>
-<p>An open public artwork that grows with the reflections of a community.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/duet-arts">
-<img src="images/duet-arts.jpg" alt="An aged care resident and an artist making music together through touch" loading="lazy">
-<h3>Duet Arts</h3>
-<p>Moments of joy and connection in aged care.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/exquisite-stories">
-<img src="images/exquisite-stories.jpg" alt="Children drawing at a workshop table covered in coloured paper" loading="lazy">
-<h3>Exquisite Stories</h3>
-<p>A story building project for children in their communities.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/reach-out-sounds">
-<img src="images/reach-out-sounds.jpg" alt="A woman high fiving two children in front of a street mural" loading="lazy">
-<h3>Reach Out Sounds</h3>
-<p>Connecting strangers through touch and music.</p>
-</a>
-<a class="card" href="https://www.playablestreets.com/clippy">
-<img src="images/clippy.jpg" alt="Students around a table wiring everyday objects to a glowing green circuit" loading="lazy">
-<h3>CLIPPY</h3>
-<p>A kit that makes anything playable, used in school workshops.</p>
-</a>
-<a class="card" href="https://www.youtube.com/@playablestreets">
-<div class="tile reel">
-<svg width="60" height="60" viewBox="0 0 88 88" fill="none" stroke="#2B241E" stroke-width="2.5" aria-hidden="true"><circle cx="44" cy="44" r="42"/><path d="M36 30 L60 44 L36 58 Z"/></svg>
-Watch on YouTube
+<div class="onview">
+<article class="ov"><div class="ph" role="img" aria-label="Photo to come"><span><b>PHOTO TO COME</b>Kite Choir, Sydney</span></div><span class="tag">Next</span><h3><a href="https://www.sydneyfestival.org.au/events/kite-choir">Kite Choir</a></h3><p class="d">7 to 10 January 2027</p><p class="v">Sydney Festival, Northern Broadwalk, Sydney Opera House</p></article><article class="ov"><div class="ph" role="img" aria-label="Photo to come"><span><b>PHOTO TO COME</b>Kite Choir, Perth</span></div><span class="tag">Coming up</span><h3><a href="https://www.perthfestival.com.au/program/season-2027/kite-choir">Kite Choir</a></h3><p class="d">27 and 28 February 2027</p><p class="v">Perth Festival, South Perth Foreshore Gaboordjoolup</p></article><article class="ov"><div class="ph" role="img" aria-label="Photo to come"><span><b>PHOTO TO COME</b>Summit at ArtPlay</span></div><span class="tag">Coming up</span><h3><a href="https://creativefacilitators.com">Creative Facilitator Summit</a></h3><p class="d">28 and 29 April 2027</p><p class="v">ArtPlay and Arts Centre Melbourne</p></article><article class="ov"><div class="ph" role="img" aria-label="Photo to come"><span><b>PHOTO TO COME</b>New commission, Singapore</span></div><span class="tag">Coming up</span><h3>A new commission</h3><p class="d">2027 to 2028</p><p class="v">Gallery Children's Biennale, National Gallery Singapore</p></article><article class="ov"><div class="ph" role="img" aria-label="Photo to come"><span><b>PHOTO TO COME</b>Plant Sonata at Changi</span></div><span class="tag">Permanent</span><h3><a href="https://www.stomp.sg/trending-now/singapore-airport-not-real-tourists-amused-changis-musical-plant-installation">Plant Sonata</a></h3><p class="d">Since 2025</p><p class="v">Enchanted Garden, Terminal 2, Changi Airport, Singapore. An expanded version is coming in 2027.</p></article>
 </div>
-<h3>Showreel</h3>
-<p>Videos of the work on the Playable Streets YouTube channel.</p>
-</a>
-</div>
-<p class="more"><a class="btn" href="works.html">See all my work</a></p>
-</section>
-
-<section id="now" class="split" aria-labelledby="next-h">
-<div>
-<h2 id="next-h">Now and next</h2>
-<p class="sec-note">Newest first. Open the full history to scroll all the way back to 2004.</p>
-</div>
-<div class="timeline">
-<ol class="tl">
-<li><span class="when">2027 to 2028</span><span class="what">New commission for the Gallery Children's Biennale, National Gallery Singapore</span></li>
-<li><span class="when">28 and 29 April 2027</span><span class="what"><a href="https://creativefacilitators.com">Creative Facilitator Summit</a>, ArtPlay and Arts Centre Melbourne</span></li>
-<li><span class="when">27 and 28 February 2027</span><span class="what"><a href="https://www.perthfestival.com.au/program/season-2027/kite-choir">Kite Choir</a> at Perth Festival, South Perth Foreshore Gaboordjoolup. I'm the experience designer.</span></li>
-<li><span class="when">7 to 10 January 2027</span><span class="what"><a href="https://www.sydneyfestival.org.au/events/kite-choir">Kite Choir</a> by Holly Austin and Cubbyhouse Co. with Playable Streets, Sydney Festival, Northern Broadwalk, Sydney Opera House. I'm the experience designer.</span></li>
-<li><span class="when">2025 to now</span><span class="what"><a href="https://www.stomp.sg/trending-now/singapore-airport-not-real-tourists-amused-changis-musical-plant-installation">Plant Sonata</a>, a long term commission in the Enchanted Garden, Terminal 2, Changi Airport, Singapore. An expanded version is coming in 2027.</span></li>
-</ol>
 <details class="history">
-<summary>Show the full history</summary>
+<summary>Show the full history, back to 2004</summary>
 <h3>2026</h3>
 <ol class="tl">
 <li><span class="when">November</span><span class="what">The Musical Plants and Reflection, Queenscliff Music Festival</span></li>
@@ -407,8 +377,62 @@ Watch on YouTube
 <li><span class="what">The Suitcase Royale begins. Felix Listens to the World wins Best Performance at Melbourne Fringe</span></li>
 </ol>
 </details>
-</div>
 </section>
+
+<section id="work" class="rule">
+<div class="sec-head">
+<h2>Work</h2>
+<p class="sec-note">Each work opens its full page on Playable Streets. <a href="works.html">See all my work</a>, including theatre and music.</p>
+</div>
+<div class="grid works">
+<a class="card" href="https://www.playablestreets.com/the-musical-plants">
+<img src="images/musical-plants-korea.jpg" alt="Glen, holding an umbrella, chats with a woman in a sun hat among potted plants on wooden stands in a South Korean street" loading="lazy">
+<h3>The Musical Plants</h3>
+<p>Living plants become instruments that you play when you touch them. Unlike any instrument you have ever seen, heard or played. Toured across Australia and to Singapore, Seoul and Busan.</p>
+</a>
+<a class="card" href="https://www.playablestreets.com/coldvoice">
+<img src="images/coldvoice.jpg" alt="Visitors playing an ice instrument outside Arts Centre Melbourne" loading="lazy">
+<h3>ColdVoice</h3>
+<p>An instrument made of ice that immerses you in recordings from Alaskan glaciers.</p>
+</a>
+<a class="card" href="https://www.playablestreets.com/reflection">
+<img src="images/reflection.jpg" alt="People drawing on bright coloured mirror panels at Federation Square" loading="lazy">
+<h3>Reflection</h3>
+<p>An open public artwork that grows with the reflections of a community.</p>
+</a>
+<a class="card" href="https://www.playablestreets.com/duet-arts">
+<img src="images/duet-arts.jpg" alt="An aged care resident and an artist making music together through touch" loading="lazy">
+<h3>Duet Arts</h3>
+<p>Moments of joy and connection in aged care.</p>
+</a>
+<a class="card" href="https://www.playablestreets.com/exquisite-stories">
+<img src="images/exquisite-stories.jpg" alt="Children drawing at a workshop table covered in coloured paper" loading="lazy">
+<h3>Exquisite Stories</h3>
+<p>A story building project for children in their communities.</p>
+</a>
+<a class="card" href="https://www.playablestreets.com/reach-out-sounds">
+<img src="images/reach-out-sounds.jpg" alt="A woman high fiving two children in front of a street mural" loading="lazy">
+<h3>Reach Out Sounds</h3>
+<p>Connecting strangers through touch and music.</p>
+</a>
+<a class="card" href="https://www.playablestreets.com/clippy">
+<img src="images/clippy.jpg" alt="Students around a table wiring everyday objects to a glowing green circuit" loading="lazy">
+<h3>CLIPPY</h3>
+<p>A kit that makes anything playable, used in school workshops.</p>
+</a>
+<a class="card" href="https://www.youtube.com/@playablestreets">
+<div class="tile reel">
+<svg width="60" height="60" viewBox="0 0 88 88" fill="none" stroke="#2B241E" stroke-width="2.5" aria-hidden="true"><circle cx="44" cy="44" r="42"/><path d="M36 30 L60 44 L36 58 Z"/></svg>
+Watch on YouTube
+</div>
+<h3>Showreel</h3>
+<p>Videos of the work on the Playable Streets YouTube channel.</p>
+</a>
+</div>
+<p class="more"><a class="btn" href="works.html">See all my work</a></p>
+</section>
+
+
 
 <section id="services" class="rule">
 <h2 style="margin-bottom:40px">Work with me</h2>
