@@ -102,11 +102,11 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .offers.top .offer-pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .offers.top .offer h3{padding:22px 26px 8px}
 .offers.top .offer p{padding:0 26px 26px}
-.offers.panel .offer{position:relative;overflow:hidden;min-height:340px;justify-content:flex-end;padding:14px;isolation:isolate}
+.offers.panel .offer{position:relative;overflow:hidden;min-height:360px;justify-content:flex-end;padding:12px;isolation:isolate}
 .offers.panel .offer-pic{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .offers.panel .offer h3,.offers.panel .offer p{background:var(--ground);margin:0}
-.offers.panel .offer h3{padding:18px 20px 6px;border-radius:10px 10px 0 0}
-.offers.panel .offer p{padding:0 20px 18px;border-radius:0 0 10px 10px;color:var(--body)}
+.offers.panel .offer h3{padding:12px 16px 4px;border-radius:10px 10px 0 0;font-size:18px}
+.offers.panel .offer p{padding:0 16px 13px;border-radius:0 0 10px 10px;color:var(--body);font-size:15px;line-height:1.4}
 .offers.panel .offer{gap:0}
 .offers.wash .offer{position:relative;overflow:hidden;min-height:300px;justify-content:flex-end;background:var(--green);isolation:isolate}
 .offers.wash .offer-pic{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;opacity:.85}
