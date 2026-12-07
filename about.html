@@ -212,9 +212,9 @@
 <script>
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 document.querySelectorAll('.bio .pics').forEach(box=>{const im=[...box.querySelectorAll('img:not(.egg)')],egg=box.querySelector('img.egg');if(im.length<2)return;
- let i=0,n=1,cur=im[0],t;cur.classList.add('on');box.classList.add('fading');
+ let i=0,n=1,cur=im[0],t,deck=[];cur.classList.add('on');box.classList.add('fading');
  const step=()=>{cur.classList.remove('on');
-  if(egg&&cur!==egg&&n>=3&&Math.random()<.12){cur=egg;}else{i=(i+1)%im.length;cur=im[i];n++;}
+  if(egg&&cur!==egg&&n>=3&&Math.random()<.12){cur=egg;}else{if(!deck.length){deck=[...im.keys()].filter(k=>k!==i).sort(()=>Math.random()-.5);}i=deck.pop();cur=im[i];n++;}
   cur.loading='eager';cur.classList.add('on');};
  new IntersectionObserver(e=>{clearInterval(t);if(e[0].isIntersecting)t=setInterval(step,5000);}).observe(box);});})();
 </script>
