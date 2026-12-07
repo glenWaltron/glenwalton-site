@@ -5,11 +5,11 @@
    fit (optional): "contain" shows the whole image, good for book and album covers */
 var LIKES = [
   {type:"arting", title:"GRAV", note:"Participatory art in Paris in the 1960s", url:"https://en.wikipedia.org/wiki/Groupe_de_Recherche_d%27Art_Visuel", img:"images/likes/grav.jpg"},
-  {type:"arting", title:"Bloomshed", note:"Naarm based theatre company adapting classics in a perfectly twisted way"},
-  {type:"reading", title:"The Trees by Percival Everett", img:"images/likes/the-trees.jpg", fit:"contain"},
+  {type:"arting", title:"Bloomshed", note:"Naarm based theatre company adapting classics in a perfectly twisted way", img:"images/likes/bloomshed.jpg"},
+  {type:"reading", title:"The Trees by Percival Everett", note:"This was a book that connected the present to the past. In the most entertaining and terrifying way possible.", img:"images/likes/the-trees.jpg", fit:"contain"},
   {type:"listening", title:"Tropic of Capricorn by The Grand Magoozi", note:"Ten years was worth the wait for this new album", img:"images/likes/tropic-of-capricorn.jpg", fit:"contain"},
-  {type:"listening", title:"A History of Rock Music in 500 Songs", note:"An epically ambitious podcast!", url:"https://500songs.com"},
-  {type:"miscellaneous", title:"Little Rebel Coffee", note:"Best batch brew coffee in Dromana"}
+  {type:"listening", title:"A History of Rock Music in 500 Songs", note:"An epically ambitious podcast!", url:"https://500songs.com", img:"images/likes/500-songs.jpg", fit:"contain"},
+  {type:"miscellaneous", title:"Little Rebel Coffee", note:"Best batch brew coffee in Dromana", img:"images/likes/little-rebel.jpg"}
 ];
 var LIKE_TYPES = [
   {key:"arting", label:"Arting"},
