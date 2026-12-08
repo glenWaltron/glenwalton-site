@@ -70,7 +70,11 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .work .pics img+img{position:absolute;inset:0;opacity:0}
 .work .pics.fading img{opacity:0}
 .work .pics.fading img.on{opacity:1}
-@media (prefers-reduced-motion:no-preference){.work .pics img{transition:opacity 1.4s ease}}
+@media (prefers-reduced-motion:no-preference){.work .pics img{transition:opacity .45s ease}}
+.work .pics .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.work .pics .dots>*{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0;border:0}
+.work .pics .dots>.on{background:#fff}
+.work .pics .dots button{pointer-events:auto;width:12px;height:12px;cursor:pointer}
 .work img.art{background:#fff;border:1px solid var(--line)}
 .ph{background:var(--tile);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:12px;border:1.5px dashed #C9C1B6}
 .more{margin-top:40px}

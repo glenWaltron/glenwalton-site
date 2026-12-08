@@ -250,12 +250,28 @@
 }
 </script>
 <script>
-/* Cards with more than one photo fade slowly to the next one while they are on screen. */
-(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-document.querySelectorAll('.work .pics').forEach((box,k)=>{const im=[...box.querySelectorAll('img')];if(im.length<2)return;
- let i=0,seen=false,t;im[0].classList.add('on');box.classList.add('fading');
- const step=()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].loading='eager';im[i].classList.add('on');};
- new IntersectionObserver(e=>{seen=e[0].isIntersecting;clearInterval(t);if(seen)t=setInterval(step,5000);}).observe(box);});})();
+/* Cards with more than one photo: scrolling scrubs through them, so each photo sits at the same
+   spot on the page. With reduced motion the first photo stays and the dots let you pick one. */
+(()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,boxes=[];
+document.querySelectorAll('.work .pics').forEach(box=>{const im=[...box.querySelectorAll('img')];if(im.length<2)return;
+ box.classList.add('fading');const dots=document.createElement('div');dots.className='dots';
+ const show=i=>{if(i===box._i)return;box._i=i;im.forEach((x,k)=>{x.classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i);});
+  [i,i+1].forEach(k=>{if(im[k])im[k].loading='eager';});};
+ im.forEach((x,k)=>{const d=document.createElement(still?'button':'span');
+  if(still){d.type='button';d.setAttribute('aria-label','Photo '+(k+1)+' of '+im.length);
+   d.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(k);});}
+  dots.appendChild(d);});
+ if(!still)dots.setAttribute('aria-hidden','true');
+ box.appendChild(dots);show(0);boxes.push({box,im,show});});
+if(still||!boxes.length)return;
+let ticking=false;
+const update=()=>{ticking=false;const vh=innerHeight;
+ boxes.forEach(({box,im,show})=>{const r=box.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>vh)return;
+  let p=(vh-r.top)/(vh+r.height);p=Math.min(1,Math.max(0,(p-.1)/.8));
+  show(Math.min(im.length-1,Math.floor(p*im.length)));});};
+const ask=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+document.addEventListener('click',()=>setTimeout(ask,50));update();})();
 </script>
 </body>
 </html>
