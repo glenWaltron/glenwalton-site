@@ -231,3 +231,9 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .channel .pics .dots>*{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0;border:0}
 .channel .pics .dots>.on{background:#fff}
 .channel .pics .dots button{pointer-events:auto;width:12px;height:12px;cursor:pointer}
+/* timeline thumbnails */
+.tl li:has(.tl-pic){display:flex;align-items:flex-start;gap:12px}
+.tl li:has(.tl-pic)>span{flex:1;min-width:0}
+.tl li:not(:has(.tl-pic)){padding-left:100px}
+.tl-pic{flex:0 0 64px;width:64px;height:48px;object-fit:cover;border-radius:3px;background:var(--line)}
+@media (max-width:600px){.tl-pic{flex-basis:52px;width:52px;height:39px}.tl li:not(:has(.tl-pic)){padding-left:88px}}
