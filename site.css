@@ -222,3 +222,12 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .channel-pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .channel-text p{margin:16px 0 28px;font-size:18px;max-width:460px}
 @media (max-width:800px){.channel{grid-template-columns:1fr}}
+.channel .pics{position:relative}
+.channel .pics img+img{position:absolute;inset:0}
+.channel .pics.fading img{opacity:0}
+.channel .pics.fading img.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.channel .pics img{transition:opacity .45s ease}}
+.channel .pics .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.channel .pics .dots>*{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0;border:0}
+.channel .pics .dots>.on{background:#fff}
+.channel .pics .dots button{pointer-events:auto;width:12px;height:12px;cursor:pointer}
