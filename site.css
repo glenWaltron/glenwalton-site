@@ -216,3 +216,9 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 }
 .page section h2{font-size:26px;font-weight:600;margin:44px 0 8px}
 .page section .intro{margin-bottom:16px}
+
+/* YouTube channel section */
+.channel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.channel-pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.channel-text p{margin:16px 0 28px;font-size:18px;max-width:460px}
+@media (max-width:800px){.channel{grid-template-columns:1fr}}
