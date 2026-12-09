@@ -70,7 +70,7 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .work .pics img+img{position:absolute;inset:0;opacity:0}
 .work .pics.fading img{opacity:0}
 .work .pics.fading img.on{opacity:1}
-@media (prefers-reduced-motion:no-preference){.work .pics img{transition:opacity .45s ease}}
+@media (prefers-reduced-motion:no-preference){.work .pics img{transition:opacity 1s ease}}
 .work .pics .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}
 .work .pics .dots>*{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0;border:0}
 .work .pics .dots>.on{background:#fff}
@@ -162,7 +162,7 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .bio .pics img+img{position:absolute;inset:0;height:100%;object-position:50% 50%;opacity:0}
 .bio .pics.fading img{opacity:0}
 .bio .pics.fading img.on{opacity:1}
-@media (prefers-reduced-motion:no-preference){.bio .pics img{transition:opacity 1.8s ease}}
+@media (prefers-reduced-motion:no-preference){.bio .pics img{transition:opacity 3s ease}}
 .bio .lede{font-size:18px;margin-bottom:16px}
 .cv-get{margin-top:28px}
 .list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
@@ -226,7 +226,7 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .channel .pics img+img{position:absolute;inset:0}
 .channel .pics.fading img{opacity:0}
 .channel .pics.fading img.on{opacity:1}
-@media (prefers-reduced-motion:no-preference){.channel .pics img{transition:opacity .45s ease}}
+@media (prefers-reduced-motion:no-preference){.channel .pics img{transition:opacity 1s ease}}
 .channel .pics .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .channel .pics .dots>*{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0;border:0}
 .channel .pics .dots>.on{background:#fff}
