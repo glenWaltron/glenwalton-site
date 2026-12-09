@@ -270,6 +270,8 @@
    spot on the page. With reduced motion the first photo stays and the dots let you pick one. */
 (()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=matchMedia('(hover: hover) and (pointer: fine)').matches,boxes=[],SCRUB=3,EVERY=2600;
 /* Scrolling moves through the first 3 photos of each card. Mouse over a card (or, on phones, stop scrolling with it on screen) to play all its photos. */
+/* The YouTube block shuffles its photos each visit and plays them on its own while on screen. */
+document.querySelectorAll('.channel .pics').forEach(box=>{const im=[...box.querySelectorAll('img')];for(let k=im.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[im[k],im[r]]=[im[r],im[k]];}const d=box.querySelector('.dots');im.forEach(x=>box.insertBefore(x,d));im.forEach((x,k)=>x.loading=k<2?'eager':'lazy');});
 document.querySelectorAll('.work .pics,.channel .pics').forEach(box=>{const im=[...box.querySelectorAll('img')];if(im.length<2)return;
  box.classList.add('fading');const dots=document.createElement('div');dots.className='dots';
  const show=i=>{if(i===box._i)return;box._i=i;im.forEach((x,k)=>{x.classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i);});
@@ -282,18 +284,19 @@ document.querySelectorAll('.work .pics,.channel .pics').forEach(box=>{const im=[
  const b={box,im,show,t:0};
  b.play=()=>{if(b.t)return;im.forEach(x=>x.loading='eager');b.t=setInterval(()=>show((box._i+1)%im.length),EVERY);box.classList.add('playing');};
  b.stop=()=>{clearInterval(b.t);b.t=0;box.classList.remove('playing');};
- box.appendChild(dots);show(0);boxes.push(b);
+ box.appendChild(dots);show(0);boxes.push(b);b.auto=!!box.closest('.channel');
+ if(!still&&b.auto){new IntersectionObserver(e=>{e[0].isIntersecting?b.play():b.stop();},{threshold:.3}).observe(box);return;}
  if(!still&&hover){const card=box.closest('.work,.channel-pic')||box;
   card.addEventListener('mouseenter',()=>{b.play();show((box._i+1)%im.length);});
   card.addEventListener('mouseleave',()=>{b.stop();ask();});}});
 if(still||!boxes.length)return;
 let ticking=false,rest;
 const update=()=>{ticking=false;const vh=innerHeight;
- boxes.forEach(b=>{if(b.t)return;const r=b.box.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>vh)return;
+ boxes.forEach(b=>{if(b.t||b.auto)return;const r=b.box.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>vh)return;
   const n=Math.min(SCRUB,b.im.length);let p=(vh-r.top)/(vh+r.height);p=Math.min(1,Math.max(0,(p-.1)/.8));
   b.show(Math.min(n-1,Math.floor(p*n)));});};
 const ask=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
-addEventListener('scroll',()=>{if(!hover){boxes.forEach(b=>b.stop());clearTimeout(rest);
+addEventListener('scroll',()=>{if(!hover){boxes.forEach(b=>{if(!b.auto)b.stop();});clearTimeout(rest);
   rest=setTimeout(()=>{const vh=innerHeight;boxes.forEach(b=>{const r=b.box.getBoundingClientRect();if(r.height&&r.top>=-r.height*.2&&r.bottom<=vh+r.height*.2)b.play();});},1500);}
  ask();},{passive:true});
 addEventListener('resize',ask);
