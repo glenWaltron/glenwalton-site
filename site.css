@@ -245,3 +245,9 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
   main#top>.media{order:-1;margin:24px 0}
   main#top>.lead>.lead-text{padding-bottom:48px}
 }
+/* newsletter sign up (footer) */
+.signup{margin:8px 0 36px;max-width:520px}
+.signup label{display:block;font-weight:600;margin-bottom:10px}
+.signup-row{display:flex;gap:10px;flex-wrap:wrap}
+.signup input[type=email]{flex:1 1 220px;min-width:0;padding:12px 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ground);font:inherit;font-size:16px;color:var(--ink)}
+.signup input[type=email]:focus{outline:2px solid var(--green);outline-offset:2px}
