@@ -45,7 +45,7 @@
 <div class="lead">
 <h1>I make participatory artworks that invite people to play and create together in public space.</h1>
 <div class="lead-text">
-<p class="lede">Hi, my name is Glen Walton. I was born in Port Lincoln, regional South Australia, and now live on Bunurong Land in Dromana, about an hour south of Naarm (Melbourne). In 2015 I founded <a href="https://www.playablestreets.com">Playable Streets</a> to explore how participatory art and performance could encourage creativity in public space. Since then it has grown into a company with a repertoire of works touring nationally and internationally for festivals, councils and cultural venues.</p>
+<p class="lede">Hi, my name is Glen Walton. I was born in Port Lincoln, regional South Australia, and now live on Bunurong Land in Dromana, about an hour south of Melbourne, Australia. In 2015 I founded <a href="https://www.playablestreets.com">Playable Streets</a> to explore how participatory art and performance could encourage creativity in public space. Since then it has grown into a company with a repertoire of works touring nationally and internationally for festivals, councils and cultural venues.</p>
 <p class="lede">I'm also a cofounder of acclaimed independent theatre company, <a href="https://en.wikipedia.org/wiki/The_Suitcase_Royale">The Suitcase Royale</a>, and a long time collaborator with <a href="https://www.polyglot.org.au">Polyglot Theatre</a>.</p>
 <p class="lede">I have recently completed a practice based PhD exploring the role of the creative facilitator.</p>
 <p class="lede">I love to collaborate and make new things. <a href="mailto:glen@playablestreets.com">Drop me a line</a> to talk about working together.</p>
@@ -263,7 +263,8 @@
 <script>
 /* Cards with more than one photo: scrolling scrubs through them, so each photo sits at the same
    spot on the page. With reduced motion the first photo stays and the dots let you pick one. */
-(()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,boxes=[];
+(()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=matchMedia('(hover: hover) and (pointer: fine)').matches,boxes=[],SCRUB=3,EVERY=2600;
+/* Scrolling moves through the first 3 photos of each card. Mouse over a card (or, on phones, stop scrolling with it on screen) to play all its photos. */
 document.querySelectorAll('.work .pics,.channel .pics').forEach(box=>{const im=[...box.querySelectorAll('img')];if(im.length<2)return;
  box.classList.add('fading');const dots=document.createElement('div');dots.className='dots';
  const show=i=>{if(i===box._i)return;box._i=i;im.forEach((x,k)=>{x.classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i);});
@@ -273,15 +274,24 @@ document.querySelectorAll('.work .pics,.channel .pics').forEach(box=>{const im=[
    d.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(k);});}
   dots.appendChild(d);});
  if(!still)dots.setAttribute('aria-hidden','true');
- box.appendChild(dots);show(0);boxes.push({box,im,show});});
+ const b={box,im,show,t:0};
+ b.play=()=>{if(b.t)return;im.forEach(x=>x.loading='eager');b.t=setInterval(()=>show((box._i+1)%im.length),EVERY);box.classList.add('playing');};
+ b.stop=()=>{clearInterval(b.t);b.t=0;box.classList.remove('playing');};
+ box.appendChild(dots);show(0);boxes.push(b);
+ if(!still&&hover){const card=box.closest('.work,.channel-pic')||box;
+  card.addEventListener('mouseenter',()=>{b.play();show((box._i+1)%im.length);});
+  card.addEventListener('mouseleave',()=>{b.stop();ask();});}});
 if(still||!boxes.length)return;
-let ticking=false;
+let ticking=false,rest;
 const update=()=>{ticking=false;const vh=innerHeight;
- boxes.forEach(({box,im,show})=>{const r=box.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>vh)return;
-  let p=(vh-r.top)/(vh+r.height);p=Math.min(1,Math.max(0,(p-.1)/.8));
-  show(Math.min(im.length-1,Math.floor(p*im.length)));});};
+ boxes.forEach(b=>{if(b.t)return;const r=b.box.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>vh)return;
+  const n=Math.min(SCRUB,b.im.length);let p=(vh-r.top)/(vh+r.height);p=Math.min(1,Math.max(0,(p-.1)/.8));
+  b.show(Math.min(n-1,Math.floor(p*n)));});};
 const ask=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+addEventListener('scroll',()=>{if(!hover){boxes.forEach(b=>b.stop());clearTimeout(rest);
+  rest=setTimeout(()=>{const vh=innerHeight;boxes.forEach(b=>{const r=b.box.getBoundingClientRect();if(r.height&&r.top>=-r.height*.2&&r.bottom<=vh+r.height*.2)b.play();});},1500);}
+ ask();},{passive:true});
+addEventListener('resize',ask);
 document.addEventListener('click',()=>setTimeout(ask,50));update();})();
 </script>
 </body>
