@@ -1,6 +1,6 @@
 /* Things I like. Add new entries here; the home page shows six at random, one from each category first,
    likes.html lists everything by category in alphabetical order.
-   type: arting, watching, listening, reading or living
+   type: arting, watching, listening, reading or living (shown as Lifeing)
    img (optional): path to a cover or picture in images/likes/
    fit (optional): "contain" shows the whole image, good for book and album covers */
 var LIKES = [
@@ -39,7 +39,7 @@ var LIKE_TYPES = [
   {key:"watching", label:"Watching"},
   {key:"listening", label:"Listening"},
   {key:"reading", label:"Reading"},
-  {key:"living", label:"Living"}
+  {key:"living", label:"Lifeing"}
 ];
 function likeType(l){ return LIKE_TYPES.filter(function(x){return x.key===l.type})[0]; }
 function likePic(l, cls){

@@ -251,3 +251,4 @@ a.work:hover h3{text-decoration:underline;text-underline-offset:4px;color:var(--
 .signup-row{display:flex;gap:10px;flex-wrap:wrap}
 .signup input[type=email]{flex:1 1 220px;min-width:0;padding:12px 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ground);font:inherit;font-size:16px;color:var(--ink)}
 .signup input[type=email]:focus{outline:2px solid var(--green);outline-offset:2px}
+.work img.pan{object-position:50% 60%}
