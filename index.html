@@ -273,6 +273,10 @@
 (()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=matchMedia('(hover: hover) and (pointer: fine)').matches,boxes=[],SCRUB=3,EVERY=2600;
 /* Scrolling moves through the first 3 photos of each card. Mouse over a card (or, on phones, stop scrolling with it on screen) to play all its photos. */
 /* The YouTube block shuffles its photos each visit and plays them on its own while on screen. */
+/* Each visit a work card shows 3 photos: its first photo, then 2 of its others picked at random. */
+document.querySelectorAll('.work .pics').forEach(box=>{const im=[...box.querySelectorAll('img')];if(im.length<=3)return;
+ const rest=im.slice(1);for(let k=rest.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[rest[k],rest[r]]=[rest[r],rest[k]];}
+ rest.slice(2).forEach(x=>x.remove());});
 document.querySelectorAll('.channel .pics').forEach(box=>{const im=[...box.querySelectorAll('img')];for(let k=im.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[im[k],im[r]]=[im[r],im[k]];}const d=box.querySelector('.dots');im.forEach(x=>box.insertBefore(x,d));im.forEach((x,k)=>x.loading=k<2?'eager':'lazy');});
 document.querySelectorAll('.work .pics,.channel .pics').forEach(box=>{const im=[...box.querySelectorAll('img')];if(im.length<2)return;
  box.classList.add('fading');const dots=document.createElement('div');dots.className='dots';
