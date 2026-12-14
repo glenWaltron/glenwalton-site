@@ -271,45 +271,32 @@
 /* Cards with more than one photo: scrolling scrubs through them, so each photo sits at the same
    spot on the page. With reduced motion the first photo stays and the dots let you pick one. */
 (()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=matchMedia('(hover: hover) and (pointer: fine)').matches,boxes=[],SCRUB=3,EVERY=2600;
-/* Work cards roll: their photos sit in a vertical strip that rolls up as you scroll down and back down as you scroll up,
-   through the first 3 photos. Mouse over a card (or, on phones, stop scrolling with it on screen) to roll through all of them.
-   The YouTube block shuffles its photos each visit and fades through them on its own while on screen.
-   With reduced motion the first photo stays and the dots let you pick one. */
+/* Scrolling moves through the first 3 photos of each card. Mouse over a card (or, on phones, stop scrolling with it on screen) to play all its photos. */
+/* The YouTube block shuffles its photos each visit and plays them on its own while on screen. */
 document.querySelectorAll('.channel .pics').forEach(box=>{const im=[...box.querySelectorAll('img')];for(let k=im.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[im[k],im[r]]=[im[r],im[k]];}const d=box.querySelector('.dots');im.forEach(x=>box.insertBefore(x,d));im.forEach((x,k)=>x.loading=k<2?'eager':'lazy');});
 document.querySelectorAll('.work .pics,.channel .pics').forEach(box=>{const im=[...box.querySelectorAll('img')];if(im.length<2)return;
- const auto=!!box.closest('.channel'),roll=!still&&!auto;
- let strip=null;
- if(roll){box.classList.add('roll');strip=document.createElement('div');strip.className='strip';im.forEach(x=>strip.appendChild(x));box.prepend(strip);
-  const n=im.length;strip.style.height=(n*100)+'%';im.forEach(x=>x.style.height=(100/n)+'%');
-  im.slice(0,SCRUB+1).forEach(x=>x.loading='eager');}
- else box.classList.add('fading');
- const dots=document.createElement('div');dots.className='dots';
- const mark=i=>[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
- const show=i=>{if(i===box._i)return;box._i=i;mark(i);
-  if(roll){strip.style.transform='translateY('+(-i*100/im.length)+'%)';return;}
-  im.forEach((x,k)=>x.classList.toggle('on',k===i));[i,i+1].forEach(k=>{if(im[k])im[k].loading='eager';});};
- const pos=x=>{box._i=x;mark(Math.round(x));strip.style.transform='translateY('+(-x*100/im.length).toFixed(3)+'%)';};
+ box.classList.add('fading');const dots=document.createElement('div');dots.className='dots';
+ const show=i=>{if(i===box._i)return;box._i=i;im.forEach((x,k)=>{x.classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i);});
+  [i,i+1].forEach(k=>{if(im[k])im[k].loading='eager';});};
  im.forEach((x,k)=>{const d=document.createElement(still?'button':'span');
   if(still){d.type='button';d.setAttribute('aria-label','Photo '+(k+1)+' of '+im.length);
    d.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(k);});}
   dots.appendChild(d);});
  if(!still)dots.setAttribute('aria-hidden','true');
- const b={box,im,show,pos,roll,auto,t:0,w:0};
- b.play=()=>{if(b.t)return;clearTimeout(b.w);im.forEach(x=>x.loading='eager');box.classList.add('playing');
-  b.t=setInterval(()=>show((Math.round(box._i)+1)%im.length),EVERY);};
- b.stop=(soft)=>{clearInterval(b.t);b.t=0;clearTimeout(b.w);
-  if(soft)b.w=setTimeout(()=>box.classList.remove('playing'),1000);else box.classList.remove('playing');};
- box.appendChild(dots);box._i=-1;show(0);boxes.push(b);
- if(!still&&auto){new IntersectionObserver(e=>{e[0].isIntersecting?b.play():b.stop();},{threshold:.3}).observe(box);return;}
+ const b={box,im,show,t:0};
+ b.play=()=>{if(b.t)return;im.forEach(x=>x.loading='eager');b.t=setInterval(()=>show((box._i+1)%im.length),EVERY);box.classList.add('playing');};
+ b.stop=()=>{clearInterval(b.t);b.t=0;box.classList.remove('playing');};
+ box.appendChild(dots);show(0);boxes.push(b);b.auto=!!box.closest('.channel');
+ if(!still&&b.auto){new IntersectionObserver(e=>{e[0].isIntersecting?b.play():b.stop();},{threshold:.3}).observe(box);return;}
  if(!still&&hover){const card=box.closest('.work,.channel-pic')||box;
-  card.addEventListener('mouseenter',()=>{b.play();show((Math.round(box._i)+1)%im.length);});
-  card.addEventListener('mouseleave',()=>{b.stop(true);ask();});}});
+  card.addEventListener('mouseenter',()=>{b.play();show((box._i+1)%im.length);});
+  card.addEventListener('mouseleave',()=>{b.stop();ask();});}});
 if(still||!boxes.length)return;
 let ticking=false,rest;
 const update=()=>{ticking=false;const vh=innerHeight;
  boxes.forEach(b=>{if(b.t||b.auto)return;const r=b.box.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>vh)return;
   const n=Math.min(SCRUB,b.im.length);let p=(vh-r.top)/(vh+r.height);p=Math.min(1,Math.max(0,(p-.1)/.8));
-  if(b.roll)b.pos(p*(n-1));else b.show(Math.min(n-1,Math.floor(p*n)));});};
+  b.show(Math.min(n-1,Math.floor(p*n)));});};
 const ask=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
 addEventListener('scroll',()=>{if(!hover){boxes.forEach(b=>{if(!b.auto)b.stop();});clearTimeout(rest);
   rest=setTimeout(()=>{const vh=innerHeight;boxes.forEach(b=>{const r=b.box.getBoundingClientRect();if(r.height&&r.top>=-r.height*.2&&r.bottom<=vh+r.height*.2)b.play();});},1500);}
