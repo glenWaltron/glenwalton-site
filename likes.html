@@ -46,6 +46,7 @@
       if(l.url){const x=document.createElement('a');x.href=l.url;x.textContent=l.title;s.appendChild(x);}else s.textContent=l.title;
       d.appendChild(s);
       if(l.note){const p=document.createElement('p');p.textContent=l.note;d.appendChild(p);}
+      if(l.links)d.appendChild(likeLinks(l));
       li.appendChild(d); ul.appendChild(li);
     });
     out.appendChild(ul);

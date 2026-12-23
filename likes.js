@@ -2,13 +2,14 @@
    likes.html lists everything by category in alphabetical order.
    type: arting, watching, listening, reading or living (shown as Lifeing)
    img (optional): path to a cover or picture in images/likes/
+   links (optional): extra links shown under the blurb, each with a label and url
    fit (optional): "contain" shows the whole image, good for book and album covers */
 var LIKES = [
   {type:"arting", title:"GRAV", note:"Participatory art in Paris in the 1960s", url:"https://en.wikipedia.org/wiki/Groupe_de_Recherche_d%27Art_Visuel", img:"images/likes/grav.jpg"},
   {type:"arting", title:"Bloomshed", note:"Naarm based theatre company adapting classics in a perfectly twisted way", img:"images/likes/bloomshed.jpg"},
   {type:"reading", title:"The Trees by Percival Everett", note:"This was a book that connected the present to the past. In the most entertaining and terrifying way possible.", img:"images/likes/the-trees.jpg", fit:"contain"},
   {type:"listening", title:"Tropic of Capricorn by The Grand Magoozi", note:"Ten years was worth the wait for this new album", img:"images/likes/tropic-of-capricorn.jpg", fit:"contain"},
-  {type:"listening", title:"PS AD 2026 Playlist", note:"14 songs to see out the year", url:"https://open.spotify.com/playlist/5IXAU5OQuSjQJ6vlDhmSOk", img:"images/likes/ps-ad-2026-playlist.jpg", fit:"contain"},
+  {type:"listening", title:"PS AD 2026 Playlist", note:"14 songs to see out the year", url:"https://open.spotify.com/playlist/5IXAU5OQuSjQJ6vlDhmSOk", links:[{label:"Spotify", url:"https://open.spotify.com/playlist/5IXAU5OQuSjQJ6vlDhmSOk"}, {label:"Apple Music", url:"https://music.apple.com/au/playlist/ps-ad-2026-end-of-year-playlist/pl.u-8aAV9LaTo367La"}], img:"images/likes/ps-ad-2026-playlist.jpg", fit:"contain"},
   {type:"listening", title:"A History of Rock Music in 500 Songs", note:"An epically ambitious podcast!", url:"https://500songs.com", img:"images/likes/500-songs.jpg", fit:"contain"},
   {type:"living", title:"Little Rebel Coffee", note:"Best batch brew coffee in Dromana", img:"images/likes/little-rebel.jpg"},
   {type:"arting", title:"Agnes Denes", note:"Planted a wheatfield on a Manhattan landfill in 1982", url:"https://edition.cnn.com/2024/06/17/style/wheatfield-ny-montana-agnes-denes/index.html", img:"images/likes/agnes-denes.jpg"},
@@ -49,6 +50,16 @@ function likePic(l, cls){
   if (l.img){ d.style.backgroundImage = "url(" + l.img + ")"; d.setAttribute("role","img"); d.setAttribute("aria-label", l.title); }
   return d;
 }
+/* Row of extra links, for things that live in more than one place */
+function likeLinks(l){
+  var p = document.createElement("p");
+  p.className = "like-links";
+  l.links.forEach(function(x, i){
+    if (i) p.appendChild(document.createTextNode(" · "));
+    var a = document.createElement("a"); a.href = x.url; a.textContent = x.label; p.appendChild(a);
+  });
+  return p;
+}
 /* Home page card: picture with its category, title, blurb */
 function likeCard(l){
   var t = likeType(l), el = document.createElement("div");
@@ -60,5 +71,6 @@ function likeCard(l){
   if (l.url){ var a = document.createElement("a"); a.href = l.url; a.textContent = l.title; h.appendChild(a); } else h.textContent = l.title;
   el.appendChild(h);
   if (l.note){ var p = document.createElement("p"); p.textContent = l.note; el.appendChild(p); }
+  if (l.links) el.appendChild(likeLinks(l));
   return el;
 }
