@@ -8,6 +8,7 @@ var LIKES = [
   {type:"arting", title:"Bloomshed", note:"Naarm based theatre company adapting classics in a perfectly twisted way", img:"images/likes/bloomshed.jpg"},
   {type:"reading", title:"The Trees by Percival Everett", note:"This was a book that connected the present to the past. In the most entertaining and terrifying way possible.", img:"images/likes/the-trees.jpg", fit:"contain"},
   {type:"listening", title:"Tropic of Capricorn by The Grand Magoozi", note:"Ten years was worth the wait for this new album", img:"images/likes/tropic-of-capricorn.jpg", fit:"contain"},
+  {type:"listening", title:"PS AD 2026 Playlist", note:"14 songs to see out the year", url:"https://open.spotify.com/playlist/5IXAU5OQuSjQJ6vlDhmSOk", img:"images/likes/ps-ad-2026-playlist.jpg", fit:"contain"},
   {type:"listening", title:"A History of Rock Music in 500 Songs", note:"An epically ambitious podcast!", url:"https://500songs.com", img:"images/likes/500-songs.jpg", fit:"contain"},
   {type:"living", title:"Little Rebel Coffee", note:"Best batch brew coffee in Dromana", img:"images/likes/little-rebel.jpg"},
   {type:"arting", title:"Agnes Denes", note:"Planted a wheatfield on a Manhattan landfill in 1982", url:"https://edition.cnn.com/2024/06/17/style/wheatfield-ny-montana-agnes-denes/index.html", img:"images/likes/agnes-denes.jpg"},
